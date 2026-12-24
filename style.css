@@ -1646,5 +1646,41 @@ body[dir="ltr"] .contact-links a:hover {
   .reveal {
     opacity: 1;
     transform: none;
+
+    
   }
+}
+
+
+/* MASAR TECH Portfolio Frame */
+#portfolio .portfolio-images {
+    width: 90%;
+    max-width: 850px;
+    margin: 20px auto;
+    padding: 18px;
+    box-sizing: border-box;
+    background: linear-gradient(145deg, #0d203a, #07111f);
+    border: 1px solid rgba(72, 214, 232, 0.5);
+    border-radius: 18px;
+    box-shadow: 0 0 20px rgba(0, 170, 255, 0.15);
+}
+
+#portfolio .portfolio-images img {
+    width: 100%;
+    height: auto;
+    max-height: 450px;
+    object-fit: contain;
+    border-radius: 12px;
+    display: block;
+}
+
+@media (max-width: 600px) {
+    #portfolio .portfolio-images {
+        width: 95%;
+        padding: 10px;
+    }
+
+    #portfolio .portfolio-images img {
+        max-height: 250px;
+    }
 }
