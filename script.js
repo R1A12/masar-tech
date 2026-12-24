@@ -2,6 +2,7 @@
 // ============================================
 // MASAR TECH — Website Interactions
 // Arabic / English + Price Calculator + WhatsApp
+// + Portfolio Image Viewer
 // ============================================
 
 "use strict";
@@ -32,8 +33,7 @@ const translations = {
         basePriceLabel: "سعر الباقة",
         extraPriceLabel: "سعر الشغل الإضافي",
         totalPriceLabel: "الإجمالي التقديري",
-        calculatorNote:
-            "السعر تقديري، ويتم تأكيده بعد مراجعة تفاصيل المشروع. الشغل الإضافي يُحسب فقط إذا كان خارج نطاق الباقة.",
+        calculatorNote: "السعر تقديري، ويتم تأكيده بعد مراجعة تفاصيل المشروع. الشغل الإضافي يُحسب فقط إذا كان خارج نطاق الباقة.",
         openingWhatsApp: "جاري فتح واتساب...",
         missingWhatsApp: "رقم واتساب غير مضبوط في ملف script.js.",
         invalidForm: "من فضلك املأ البيانات المطلوبة بشكل صحيح.",
@@ -55,8 +55,7 @@ const translations = {
         basePriceLabel: "Package price",
         extraPriceLabel: "Additional work price",
         totalPriceLabel: "Estimated total",
-        calculatorNote:
-            "This is an estimate. The final price will be confirmed after reviewing the project details. Additional work is charged only when it is outside the package scope.",
+        calculatorNote: "This is an estimate. The final price will be confirmed after reviewing the project details. Additional work is charged only when it is outside the package scope.",
         openingWhatsApp: "Opening WhatsApp...",
         missingWhatsApp: "WhatsApp number is missing in script.js.",
         invalidForm: "Please complete the required fields correctly.",
@@ -103,22 +102,9 @@ function formatPrice(value) {
 
 const languageSwitch = $("#languageSwitch");
 
-/*
-    For normal website elements, you can add:
-    data-ar="النص العربي"
-    data-en="English text"
-
-    Example:
-    <h1 data-ar="أهلاً بك" data-en="Welcome">أهلاً بك</h1>
-
-    Existing data-i18n elements can also use a translation
-    dictionary exposed as window.websiteTranslations.
-*/
-
 function translateWebsite(lang) {
     const externalTranslations = window.websiteTranslations;
 
-    // Translate elements with direct Arabic / English values.
     $$("[data-ar], [data-en]").forEach(element => {
         const value = element.dataset[lang];
 
@@ -127,8 +113,6 @@ function translateWebsite(lang) {
         }
     });
 
-    // Support the original website translation dictionary,
-    // if it exists in the page.
     if (
         externalTranslations &&
         typeof externalTranslations === "object"
@@ -195,7 +179,6 @@ function setLanguage(lang) {
 
     translateWebsite(lang);
 
-    // Calculator translations.
     $$("[data-calculator-i18n]").forEach(element => {
         const key = element.dataset.calculatorI18n;
         const value = translations[lang][key];
@@ -205,10 +188,8 @@ function setLanguage(lang) {
         }
     });
 
-    // Update calculator labels and values.
     updateCalculator();
 
-    // Update form feedback direction.
     const feedback = $("#formFeedback");
 
     if (feedback) {
@@ -242,11 +223,7 @@ if (menuToggle && navLinks) {
     $$("a", navLinks).forEach(link => {
         link.addEventListener("click", () => {
             navLinks.classList.remove("open");
-
-            menuToggle.setAttribute(
-                "aria-expanded",
-                "false"
-            );
+            menuToggle.setAttribute("aria-expanded", "false");
         });
     });
 
@@ -257,11 +234,7 @@ if (menuToggle && navLinks) {
 
         if (!clickedInsideMenu) {
             navLinks.classList.remove("open");
-
-            menuToggle.setAttribute(
-                "aria-expanded",
-                "false"
-            );
+            menuToggle.setAttribute("aria-expanded", "false");
         }
     });
 }
@@ -310,17 +283,11 @@ function onScroll() {
     const scrollPosition = window.scrollY;
 
     if (header) {
-        header.classList.toggle(
-            "scrolled",
-            scrollPosition > 30
-        );
+        header.classList.toggle("scrolled", scrollPosition > 30);
     }
 
     if (backTop) {
-        backTop.classList.toggle(
-            "visible",
-            scrollPosition > 500
-        );
+        backTop.classList.toggle("visible", scrollPosition > 500);
     }
 
     if (progress) {
@@ -380,8 +347,7 @@ const MAX_EXTRA_HOURS = 500;
 function getPriceDetails() {
     const selectedPlan = planSelect?.value || "";
 
-    const basePrice =
-        planPrices[selectedPlan] || 0;
+    const basePrice = planPrices[selectedPlan] || 0;
 
     const hourlyRate =
         Number(extraWorkSelect?.value) || 0;
@@ -397,7 +363,6 @@ function getPriceDetails() {
         MAX_EXTRA_HOURS
     );
 
-    // Extra work is calculated only when selected.
     const extraPrice = hourlyRate > 0
         ? hourlyRate * hours
         : 0;
@@ -415,18 +380,12 @@ function getPriceDetails() {
 }
 
 function updateCalculator() {
-    if (
-        !planSelect ||
-        !extraWorkSelect ||
-        !extraHoursInput
-    ) {
+    if (!planSelect || !extraWorkSelect || !extraHoursInput) {
         return;
     }
 
-    const hourlyRate =
-        Number(extraWorkSelect.value) || 0;
+    const hourlyRate = Number(extraWorkSelect.value) || 0;
 
-    // Disable hours input when no extra work is selected.
     extraHoursInput.disabled = hourlyRate === 0;
 
     let hours = Number(extraHoursInput.value);
@@ -445,22 +404,18 @@ function updateCalculator() {
     const prices = getPriceDetails();
 
     if (basePriceElement) {
-        basePriceElement.textContent =
-            formatPrice(prices.basePrice);
+        basePriceElement.textContent = formatPrice(prices.basePrice);
     }
 
     if (extraPriceElement) {
-        extraPriceElement.textContent =
-            formatPrice(prices.extraPrice);
+        extraPriceElement.textContent = formatPrice(prices.extraPrice);
     }
 
     if (totalPriceElement) {
-        totalPriceElement.textContent =
-            formatPrice(prices.totalPrice);
+        totalPriceElement.textContent = formatPrice(prices.totalPrice);
     }
 }
 
-// Calculator events.
 if (planSelect) {
     planSelect.addEventListener("change", updateCalculator);
 }
@@ -484,18 +439,12 @@ $$(".plan-button").forEach(button => {
 
         if (
             planSelect &&
-            Object.prototype.hasOwnProperty.call(
-                planPrices,
-                selectedPlan
-            )
+            Object.prototype.hasOwnProperty.call(planPrices, selectedPlan)
         ) {
             planSelect.value = selectedPlan;
             updateCalculator();
 
-            // Move to calculator / order section if available.
-            const calculator =
-                $("#order") ||
-                $("#calculator");
+            const calculator = $("#order") || $("#calculator");
 
             if (calculator) {
                 calculator.scrollIntoView({
@@ -515,9 +464,7 @@ const whatsappLink = $("#whatsappLink");
 const socialLink = $("#socialLink");
 
 if (whatsappLink && CONFIG.whatsappNumber) {
-    whatsappLink.href =
-        `https://wa.me/${CONFIG.whatsappNumber}`;
-
+    whatsappLink.href = `https://wa.me/${CONFIG.whatsappNumber}`;
     whatsappLink.target = "_blank";
     whatsappLink.rel = "noopener noreferrer";
 }
@@ -536,10 +483,7 @@ const orderForm = $("#orderForm");
 const formFeedback = $("#formFeedback");
 
 function getSelectedOptionText(selectElement, fallback) {
-    if (
-        !selectElement ||
-        selectElement.selectedIndex < 0
-    ) {
+    if (!selectElement || selectElement.selectedIndex < 0) {
         return fallback;
     }
 
@@ -552,7 +496,6 @@ function setFeedback(message, isError = false) {
     if (!formFeedback) return;
 
     formFeedback.textContent = message;
-
     formFeedback.classList.toggle("error", isError);
     formFeedback.classList.toggle("success", !isError);
 }
@@ -561,9 +504,7 @@ if (orderForm) {
     orderForm.addEventListener("submit", event => {
         event.preventDefault();
 
-        if (!orderForm.reportValidity()) {
-            return;
-        }
+        if (!orderForm.reportValidity()) return;
 
         if (!CONFIG.whatsappNumber) {
             setFeedback(getText("missingWhatsApp"), true);
@@ -572,23 +513,12 @@ if (orderForm) {
 
         const form = new FormData(orderForm);
 
-        const name = String(
-            form.get("name") || ""
-        ).trim();
+        const name = String(form.get("name") || "").trim();
+        const phone = String(form.get("phone") || "").trim();
+        const details = String(form.get("details") || "").trim();
 
-        const phone = String(
-            form.get("phone") || ""
-        ).trim();
-
-        const details = String(
-            form.get("details") || ""
-        ).trim();
-
-        const serviceSelect =
-            $('[name="service"]', orderForm);
-
-        const formPlanSelect =
-            $('[name="plan"]', orderForm);
+        const serviceSelect = $('[name="service"]', orderForm);
+        const formPlanSelect = $('[name="plan"]', orderForm);
 
         const serviceText = getSelectedOptionText(
             serviceSelect,
@@ -605,10 +535,7 @@ if (orderForm) {
         const prices = getPriceDetails();
 
         const extraWorkText = prices.hourlyRate > 0
-            ? getSelectedOptionText(
-                extraWorkSelect,
-                getText("noExtraWork")
-            )
+            ? getSelectedOptionText(extraWorkSelect, getText("noExtraWork"))
             : getText("noExtraWork");
 
         let message = "";
@@ -675,7 +602,6 @@ ${getText("estimatedPrice")}`;
             "noopener,noreferrer"
         );
 
-        // If the browser blocks the new tab, provide a direct link.
         if (!newWindow) {
             setFeedback(
                 currentLanguage === "ar"
@@ -688,8 +614,391 @@ ${getText("estimatedPrice")}`;
 }
 
 // ============================================
+// PORTFOLIO IMAGE VIEWER
+// ============================================
+
+function createImageViewer() {
+    // Avoid creating the viewer more than once.
+    if ($("#imageViewer")) return;
+
+    const viewer = document.createElement("div");
+
+    viewer.id = "imageViewer";
+    viewer.className = "image-viewer";
+
+    viewer.innerHTML = `
+        <button class="viewer-close" type="button"
+            aria-label="Close image viewer">&times;</button>
+
+        <div class="viewer-toolbar">
+            <button type="button" data-viewer-action="zoom-in"
+                aria-label="Zoom in">+</button>
+
+            <button type="button" data-viewer-action="zoom-out"
+                aria-label="Zoom out">−</button>
+
+            <button type="button" data-viewer-action="reset">
+                <span class="viewer-reset-ar">إعادة الحجم</span>
+                <span class="viewer-reset-en">Reset</span>
+            </button>
+        </div>
+
+        <div class="viewer-stage">
+            <img class="viewer-image" src="" alt="Portfolio preview">
+        </div>
+
+        <div class="viewer-help">
+            استخدم عجلة الماوس للتكبير والتصغير واسحب الصورة لتحريكها
+        </div>
+    `;
+
+    document.body.appendChild(viewer);
+
+    const style = document.createElement("style");
+
+    style.id = "imageViewerStyles";
+
+    style.textContent = `
+        .image-viewer {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 15px;
+            padding: 65px 20px 25px;
+            background: rgba(3, 8, 17, .96);
+            backdrop-filter: blur(14px);
+        }
+
+        .image-viewer.active {
+            display: flex;
+        }
+
+        .viewer-close {
+            position: absolute;
+            top: 18px;
+            right: 22px;
+            width: 43px;
+            height: 43px;
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 12px;
+            background: #14243a;
+            color: white;
+            font-size: 29px;
+            cursor: pointer;
+            z-index: 3;
+        }
+
+        .viewer-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .viewer-toolbar button {
+            min-width: 43px;
+            min-height: 40px;
+            padding: 7px 13px;
+            border: 1px solid rgba(111,157,231,.35);
+            border-radius: 9px;
+            background: #14243a;
+            color: #eaf4ff;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .viewer-toolbar button:hover,
+        .viewer-close:hover {
+            background: #24518a;
+        }
+
+        .viewer-toolbar button:last-child {
+            font-size: 12px;
+        }
+
+        .viewer-stage {
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            cursor: grab;
+            touch-action: none;
+        }
+
+        .viewer-stage.dragging {
+            cursor: grabbing;
+        }
+
+        .viewer-image {
+            display: block;
+            max-width: 95%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 8px;
+            user-select: none;
+            -webkit-user-drag: none;
+            transform-origin: center center;
+            will-change: transform;
+            pointer-events: none;
+        }
+
+        .viewer-help {
+            color: #91a6c2;
+            font-size: 11px;
+            text-align: center;
+            direction: rtl;
+        }
+
+        .viewer-reset-en {
+            display: none;
+        }
+
+        body[dir="ltr"] .viewer-reset-ar {
+            display: none;
+        }
+
+        body[dir="ltr"] .viewer-reset-en {
+            display: inline;
+        }
+
+        body.viewer-open {
+            overflow: hidden;
+        }
+
+        @media(max-width:600px) {
+            .image-viewer {
+                padding: 70px 10px 20px;
+            }
+
+            .viewer-image {
+                max-width: 100%;
+                max-height: 100%;
+            }
+
+            .viewer-toolbar {
+                gap: 7px;
+            }
+
+            .viewer-toolbar button {
+                min-width: 39px;
+                min-height: 38px;
+                padding: 6px 10px;
+            }
+
+            .viewer-help {
+                font-size: 9px;
+            }
+        }
+    `;
+
+    document.head.appendChild(style);
+}
+
+function initializeImageViewer() {
+    createImageViewer();
+
+    const viewer = $("#imageViewer");
+    const stage = $(".viewer-stage", viewer);
+    const image = $(".viewer-image", viewer);
+    const closeButton = $(".viewer-close", viewer);
+
+    if (!viewer || !stage || !image || !closeButton) return;
+
+    let scale = 1;
+    let positionX = 0;
+    let positionY = 0;
+
+    let dragging = false;
+    let pointerX = 0;
+    let pointerY = 0;
+
+    const MIN_SCALE = 1;
+    const MAX_SCALE = 5;
+    const ZOOM_STEP = 0.25;
+
+    function updateTransform() {
+        image.style.transform =
+            `translate(${positionX}px, ${positionY}px) scale(${scale})`;
+    }
+
+    function resetZoom() {
+        scale = 1;
+        positionX = 0;
+        positionY = 0;
+        updateTransform();
+    }
+
+    function changeZoom(amount) {
+        const oldScale = scale;
+
+        scale = Math.min(
+            MAX_SCALE,
+            Math.max(MIN_SCALE, scale + amount)
+        );
+
+        if (scale === MIN_SCALE) {
+            positionX = 0;
+            positionY = 0;
+        } else if (scale !== oldScale) {
+            const ratio = scale / oldScale;
+            positionX *= ratio;
+            positionY *= ratio;
+        }
+
+        updateTransform();
+    }
+
+    function openViewer(source, altText = "") {
+        if (!source) return;
+
+        image.src = source;
+        image.alt = altText || "Portfolio preview";
+
+        resetZoom();
+
+        viewer.classList.add("active");
+        body.classList.add("viewer-open");
+
+        closeButton.focus();
+    }
+
+    function closeViewer() {
+        viewer.classList.remove("active");
+        body.classList.remove("viewer-open");
+
+        image.removeAttribute("src");
+        resetZoom();
+
+        dragging = false;
+        stage.classList.remove("dragging");
+    }
+
+    // Open only images inside the portfolio section.
+    $$("#portfolio .portfolio-images img").forEach(portfolioImage => {
+        portfolioImage.style.cursor = "zoom-in";
+
+        portfolioImage.addEventListener("click", () => {
+            openViewer(
+                portfolioImage.currentSrc || portfolioImage.src,
+                portfolioImage.alt
+            );
+        });
+    });
+
+    // Close button.
+    closeButton.addEventListener("click", closeViewer);
+
+    // Close when clicking the dark background.
+    viewer.addEventListener("click", event => {
+        if (event.target === viewer || event.target === stage) {
+            if (scale === 1) {
+                closeViewer();
+            }
+        }
+    });
+
+    // Toolbar controls.
+    $$("[data-viewer-action]", viewer).forEach(button => {
+        button.addEventListener("click", () => {
+            const action = button.dataset.viewerAction;
+
+            if (action === "zoom-in") {
+                changeZoom(ZOOM_STEP);
+            }
+
+            if (action === "zoom-out") {
+                changeZoom(-ZOOM_STEP);
+            }
+
+            if (action === "reset") {
+                resetZoom();
+            }
+        });
+    });
+
+    // Mouse wheel zoom.
+    stage.addEventListener("wheel", event => {
+        event.preventDefault();
+
+        changeZoom(
+            event.deltaY < 0 ? ZOOM_STEP : -ZOOM_STEP
+        );
+    }, { passive: false });
+
+    // Drag to move the zoomed image.
+    stage.addEventListener("pointerdown", event => {
+        if (scale <= 1) return;
+
+        dragging = true;
+
+        pointerX = event.clientX;
+        pointerY = event.clientY;
+
+        stage.classList.add("dragging");
+        stage.setPointerCapture(event.pointerId);
+    });
+
+    stage.addEventListener("pointermove", event => {
+        if (!dragging) return;
+
+        const deltaX = event.clientX - pointerX;
+        const deltaY = event.clientY - pointerY;
+
+        positionX += deltaX;
+        positionY += deltaY;
+
+        pointerX = event.clientX;
+        pointerY = event.clientY;
+
+        updateTransform();
+    });
+
+    function stopDragging() {
+        dragging = false;
+        stage.classList.remove("dragging");
+    }
+
+    stage.addEventListener("pointerup", stopDragging);
+    stage.addEventListener("pointercancel", stopDragging);
+
+    // Keyboard controls.
+    document.addEventListener("keydown", event => {
+        if (!viewer.classList.contains("active")) return;
+
+        if (event.key === "Escape") {
+            closeViewer();
+        }
+
+        if (event.key === "+" || event.key === "=") {
+            changeZoom(ZOOM_STEP);
+        }
+
+        if (event.key === "-") {
+            changeZoom(-ZOOM_STEP);
+        }
+
+        if (event.key === "0") {
+            resetZoom();
+        }
+    });
+}
+
+// ============================================
 // INITIAL SETUP
 // ============================================
 
 updateCalculator();
 onScroll();
+initializeImageViewer();
