@@ -344,7 +344,7 @@
 
     </section>
 
-    <!-- لماذا موقع إلكتروني -->
+    <!-- لماذا تختارنا -->
     <section class="section about-section" id="why-website">
 
       <div class="container two-column">
@@ -489,7 +489,7 @@
 
     </section>
 
-    <!-- الطلبات -->
+    <!-- الطلبات وحاسبة الأسعار -->
     <section class="section order-section" id="order">
 
       <div class="container order-layout">
@@ -527,6 +527,7 @@
               <span>الاسم</span>
               <input
                 name="name"
+                type="text"
                 required
                 placeholder="الاسم بالكامل"
               >
@@ -554,20 +555,109 @@
               <option value="إنشاء برامج">إنشاء برامج</option>
               <option value="خدمات أخرى">خدمات أخرى</option>
             </select>
-
           </label>
 
           <label>
             <span>الباقة</span>
 
-            <select name="plan">
+            <select name="plan" id="planSelect">
               <option value="">لم أحدد بعد</option>
-              <option value="الباقة الأساسية - 1500 جنيه">الباقة الأساسية - 1500 جنيه</option>
-              <option value="الباقة المتوسطة - 3000 جنيه">الباقة المتوسطة - 3000 جنيه</option>
-              <option value="الباقة الاحترافية - 6000 جنيه">الباقة الاحترافية - 6000 جنيه</option>
+              <option value="starter">الباقة الأساسية - 1500 جنيه</option>
+              <option value="growth">الباقة المتوسطة - 3000 جنيه</option>
+              <option value="custom">الباقة الاحترافية - 6000 جنيه</option>
             </select>
-
           </label>
+
+          <!-- حاسبة الأسعار -->
+          <div class="calculator-box">
+
+            <div class="calculator-heading">
+              <span class="calculator-icon">✦</span>
+
+              <div>
+                <h3 data-calculator-i18n="calculatorTitle">
+                  احسب تكلفة مشروعك
+                </h3>
+
+                <p data-calculator-i18n="calculatorSubtitle">
+                  اختار الباقة والشغل الإضافي لمعرفة السعر التقديري
+                </p>
+              </div>
+            </div>
+
+            <label>
+              <span data-calculator-i18n="extraWorkLabel">
+                الشغل الإضافي (اختياري)
+              </span>
+
+              <select id="extraWork">
+                <option value="0" data-calculator-i18n="noExtra">
+                  بدون شغل إضافي
+                </option>
+
+                <option value="150" data-calculator-i18n="simpleExtra">
+                  تعديلات بسيطة - 150 جنيه / ساعة
+                </option>
+
+                <option value="200" data-calculator-i18n="designExtra">
+                  تصميم وتطوير صفحات - 200 جنيه / ساعة
+                </option>
+
+                <option value="250" data-calculator-i18n="programmingExtra">
+                  برمجة وظائف أو أنظمة - 250 جنيه / ساعة
+                </option>
+              </select>
+            </label>
+
+            <label>
+              <span data-calculator-i18n="hoursLabel">
+                عدد ساعات الشغل الإضافي
+              </span>
+
+              <input
+                type="number"
+                id="extraHours"
+                min="1"
+                max="500"
+                value="1"
+                disabled
+              >
+            </label>
+
+            <div class="calculator-result">
+
+              <div>
+                <span data-calculator-i18n="basePriceLabel">
+                  سعر الباقة
+                </span>
+
+                <strong id="basePrice">0 جنيه</strong>
+              </div>
+
+              <div>
+                <span data-calculator-i18n="extraPriceLabel">
+                  سعر الشغل الإضافي
+                </span>
+
+                <strong id="extraPrice">0 جنيه</strong>
+              </div>
+
+              <div class="total-price">
+                <span data-calculator-i18n="totalPriceLabel">
+                  الإجمالي التقديري
+                </span>
+
+                <strong id="totalPrice">0 جنيه</strong>
+              </div>
+
+            </div>
+
+            <p class="calculator-note" data-calculator-i18n="calculatorNote">
+              السعر تقديري، ويتم تأكيده بعد مراجعة تفاصيل المشروع.
+              الشغل الإضافي يُحسب فقط إذا كان خارج نطاق الباقة.
+            </p>
+
+          </div>
 
           <label>
             <span>تفاصيل المشروع</span>
@@ -577,7 +667,6 @@
               rows="4"
               placeholder="احكيلنا باختصار عن فكرتك..."
             ></textarea>
-
           </label>
 
           <button type="submit" class="button button-primary submit-button">
@@ -623,28 +712,34 @@
 
           <a href="#" id="whatsappLink" target="_blank" rel="noopener">
             <span class="contact-icon">✆</span>
+
             <span>
               <small>واتساب</small>
               <b>راسلنا مباشرة</b>
             </span>
+
             <i>↗</i>
           </a>
 
           <a href="mailto:masartechh@gmail.com">
             <span class="contact-icon">✉</span>
+
             <span>
               <small>البريد الإلكتروني</small>
               <b>masartechh@gmail.com</b>
             </span>
+
             <i>↗</i>
           </a>
 
           <a href="#" id="socialLink" target="_blank" rel="noopener">
             <span class="contact-icon">◎</span>
+
             <span>
               <small>السوشيال ميديا</small>
               <b>تابع جديدنا</b>
             </span>
+
             <i>↗</i>
           </a>
 
@@ -663,6 +758,7 @@
 
       <a class="brand" href="#home">
         <span class="brand-mark">M<span>T</span></span>
+
         <span class="brand-name">
           MASAR <b>TECH</b>
           <small>TECHNOLOGY & DIGITAL SOLUTIONS</small>
@@ -680,7 +776,9 @@
 
   </footer>
 
-  <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+  <button class="back-top" id="backTop" aria-label="Back to top">
+    ↑
+  </button>
 
   <script src="script.js"></script>
 
