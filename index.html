@@ -13,6 +13,137 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* =====================================
+       PORTFOLIO SECTION
+    ===================================== */
+
+    .portfolio-section {
+      background: #080d18;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      margin-top: 45px;
+    }
+
+    .portfolio-card {
+      background: linear-gradient(145deg, #101a2c, #0b1425);
+      border: 1px solid rgba(78, 140, 255, .16);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: .3s ease;
+    }
+
+    .portfolio-card:hover {
+      transform: translateY(-8px);
+      border-color: #4e8cff;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, .25);
+    }
+
+    .portfolio-images {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      padding: 12px;
+      background: #0b1425;
+    }
+
+    .portfolio-images img {
+      display: block;
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 11px;
+      border: 1px solid rgba(78, 140, 255, .2);
+      transition: .3s ease;
+      cursor: zoom-in;
+    }
+
+    .portfolio-images img:hover {
+      border-color: #48d6e8;
+      transform: scale(1.02);
+    }
+
+    .portfolio-content {
+      padding: 22px;
+    }
+
+    .portfolio-category {
+      display: inline-block;
+      color: #48d6e8;
+      background: rgba(72, 214, 232, .08);
+      border: 1px solid rgba(72, 214, 232, .15);
+      padding: 6px 12px;
+      border-radius: 30px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .portfolio-content h3 {
+      color: #f3f6fc;
+      font-size: 21px;
+      margin: 0 0 12px;
+    }
+
+    .portfolio-content p {
+      color: #98a6bb;
+      font-size: 13px;
+      line-height: 1.9;
+      margin-bottom: 18px;
+    }
+
+    .portfolio-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .portfolio-tags span {
+      color: #9bbcff;
+      background: rgba(78, 140, 255, .1);
+      border: 1px solid rgba(78, 140, 255, .12);
+      padding: 6px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+    }
+
+    .portfolio-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #48d6e8;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .portfolio-status::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #48d6e8;
+      box-shadow: 0 0 10px #48d6e8;
+    }
+
+    @media (max-width: 600px) {
+      .portfolio-images img {
+        height: 125px;
+      }
+
+      .portfolio-content {
+        padding: 17px;
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -37,6 +168,7 @@
         <a href="#home" data-i18n="navHome">الرئيسية</a>
         <a href="#about" data-i18n="navAbout">من نحن</a>
         <a href="#features" data-i18n="navFeatures">المميزات</a>
+        <a href="#portfolio">معرض الأعمال</a>
         <a href="#pricing" data-i18n="navPricing">الأسعار</a>
         <a href="#order" data-i18n="navOrder">اطلب الآن</a>
         <a href="#contact" data-i18n="navContact">تواصل معنا</a>
@@ -59,7 +191,6 @@
       <div class="orb orb-two"></div>
 
       <div class="container hero-layout">
-
         <div class="hero-copy reveal">
 
           <div class="eyebrow">
@@ -99,11 +230,9 @@
         </div>
 
         <div class="hero-visual reveal reveal-delay">
-
           <div class="visual-glow"></div>
 
           <div class="dashboard-card">
-
             <div class="dash-top">
               <div class="window-dots"><i></i><i></i><i></i></div>
               <span>MASAR TECH / DIGITAL STUDIO</span>
@@ -111,9 +240,7 @@
             </div>
 
             <div class="dash-content">
-
               <div class="dash-label">مساحة أفكارك الرقمية</div>
-
               <div class="dash-heading">
                 Build. <span>Grow.</span> Lead.
               </div>
@@ -137,7 +264,6 @@
                 <div><b>02</b><small>تنفيذ متقن</small></div>
                 <div><b>03</b><small>نتيجة ملموسة</small></div>
               </div>
-
             </div>
           </div>
 
@@ -150,25 +276,20 @@
             <span class="chip-icon">⌘</span>
             <span>تجربة سهلة</span>
           </div>
-
         </div>
-
       </div>
 
       <a href="#about" class="scroll-cue">
         <span></span>
         <small>اكتشف المزيد</small>
       </a>
-
     </section>
 
     <!-- من نحن -->
     <section class="section about-section" id="about">
-
       <div class="container two-column">
 
         <div class="section-heading reveal">
-
           <div class="section-kicker">
             <span>01</span><i></i><span>من نحن</span>
           </div>
@@ -177,11 +298,9 @@
             فكرتك تستحق<br>
             <span class="gradient-text">فرصة للتميز.</span>
           </h2>
-
         </div>
 
         <div class="about-copy reveal">
-
           <p>
             MASAR TECH تقدم خدمات إنشاء وتطوير المواقع الإلكترونية
             والأنظمة والبرامج المخصصة. بنساعدك تحول فكرتك إلى مشروع
@@ -193,9 +312,7 @@
             <div><span>✦</span><b>تنفيذ باهتمام</b></div>
             <div><span>✦</span><b>تواصل واضح</b></div>
           </div>
-
         </div>
-
       </div>
 
       <div class="container stats-strip reveal">
@@ -203,16 +320,13 @@
         <div><strong>100<span>%</span></strong><small>تركيز على التفاصيل</small></div>
         <div><strong>24<span>/7</span></strong><small>رؤية مستمرة للتطوير</small></div>
       </div>
-
     </section>
 
     <!-- خدماتنا -->
     <section class="section features-section" id="features">
-
       <div class="container">
 
         <div class="section-heading centered reveal">
-
           <div class="section-kicker">
             <span>02</span><i></i><span>خدماتنا</span>
           </div>
@@ -222,10 +336,7 @@
             <span class="gradient-text">لمشروعك الإلكتروني.</span>
           </h2>
 
-          <p>
-            نقدم خدمات تقنية تساعدك تبدأ مشروعك وتطوره بسهولة.
-          </p>
-
+          <p>نقدم خدمات تقنية تساعدك تبدأ مشروعك وتطوره بسهولة.</p>
         </div>
 
         <div class="feature-grid">
@@ -273,18 +384,14 @@
           </article>
 
         </div>
-
       </div>
-
     </section>
 
     <!-- مميزات التحكم -->
     <section class="section features-section" id="control">
-
       <div class="container">
 
         <div class="section-heading centered reveal">
-
           <div class="section-kicker">
             <span>03</span><i></i><span>تحكم كامل</span>
           </div>
@@ -294,10 +401,7 @@
             <span class="gradient-text">بسهولة ومرونة.</span>
           </h2>
 
-          <p>
-            نقدر نطور لك حلول تساعدك تدير شغلك وتتابع تفاصيل مشروعك.
-          </p>
-
+          <p>نقدر نطور لك حلول تساعدك تدير شغلك وتتابع تفاصيل مشروعك.</p>
         </div>
 
         <div class="feature-grid">
@@ -339,18 +443,14 @@
           </article>
 
         </div>
-
       </div>
-
     </section>
 
     <!-- لماذا تختارنا -->
     <section class="section about-section" id="why-website">
-
       <div class="container two-column">
 
         <div class="section-heading reveal">
-
           <div class="section-kicker">
             <span>04</span><i></i><span>ليه تختارنا؟</span>
           </div>
@@ -359,11 +459,9 @@
             خلّي مشروعك<br>
             <span class="gradient-text">يظهر بشكل أفضل.</span>
           </h2>
-
         </div>
 
         <div class="about-copy reveal">
-
           <p>
             وجود موقع أو نظام خاص بمشروعك بيساعدك تنظم شغلك،
             وتعرض خدماتك، وتوصل لعملائك بطريقة أسهل.
@@ -375,6 +473,84 @@
             <div><span>✓</span><b>حلول تناسب احتياجاتك</b></div>
             <div><span>✓</span><b>إمكانية التطوير مستقبلًا</b></div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         معرض الأعمال الجديد
+    ====================================== -->
+    <section class="section portfolio-section" id="portfolio">
+
+      <div class="container">
+
+        <div class="section-heading centered reveal">
+
+          <div class="section-kicker">
+            <span>05</span><i></i><span>معرض الأعمال</span>
+          </div>
+
+          <h2>
+            مشاريع نفذناها<br>
+            <span class="gradient-text">بكل اهتمام.</span>
+          </h2>
+
+          <p>
+            مجموعة من المشاريع والأنظمة التي عملنا على تطويرها.
+          </p>
+
+        </div>
+
+        <div class="portfolio-grid">
+
+          <!-- مشروع نظام إدارة المدارس -->
+          <article class="portfolio-card reveal">
+
+            <div class="portfolio-images">
+
+              <img
+                src="school-system.png"
+                alt="الصورة الأولى لنظام إدارة المدارس"
+                loading="lazy"
+              >
+
+              <img
+                src="school-system2.png"
+                alt="الصورة الثانية لنظام إدارة المدارس"
+                loading="lazy"
+              >
+
+            </div>
+
+            <div class="portfolio-content">
+
+              <span class="portfolio-category">
+                Desktop Application / Management System
+              </span>
+
+              <h3>نظام إدارة المدارس</h3>
+
+              <p>
+                نظام لإدارة وتنظيم العمليات المدرسية، يشمل إدارة الطلاب
+                والفصول وتسجيل الحضور والغياب والتقارير وإدارة المستخدمين
+                والصلاحيات من خلال واجهة استخدام منظمة.
+              </p>
+
+              <div class="portfolio-tags">
+                <span>Students Management</span>
+                <span>Attendance</span>
+                <span>Reports</span>
+                <span>User Permissions</span>
+                <span>Dashboard</span>
+              </div>
+
+              <div class="portfolio-status">
+                مشروع منفذ بواسطة MASAR TECH
+              </div>
+
+            </div>
+
+          </article>
 
         </div>
 
@@ -384,13 +560,11 @@
 
     <!-- الأسعار -->
     <section class="section pricing-section" id="pricing">
-
       <div class="container">
 
         <div class="section-heading centered reveal">
-
           <div class="section-kicker">
-            <span>05</span><i></i><span>خطط الأسعار</span>
+            <span>06</span><i></i><span>خطط الأسعار</span>
           </div>
 
           <h2>
@@ -401,13 +575,11 @@
           <p>
             باقات استرشادية قابلة للتعديل حسب تفاصيل ومتطلبات كل مشروع.
           </p>
-
         </div>
 
         <div class="pricing-grid">
 
           <article class="price-card reveal">
-
             <div class="plan-name">الباقة الأساسية</div>
 
             <div class="price">
@@ -426,11 +598,9 @@
             <a href="#order" class="button button-outline plan-button" data-plan="starter">
               اطلب الباقة
             </a>
-
           </article>
 
           <article class="price-card featured-plan reveal reveal-delay-1">
-
             <div class="popular-tag">الأكثر طلبًا</div>
 
             <div class="plan-name">الباقة المتوسطة</div>
@@ -452,11 +622,9 @@
             <a href="#order" class="button button-primary plan-button" data-plan="growth">
               اطلب الباقة
             </a>
-
           </article>
 
           <article class="price-card reveal reveal-delay-2">
-
             <div class="plan-name">الباقة الاحترافية</div>
 
             <div class="price">
@@ -476,7 +644,6 @@
             <a href="#order" class="button button-outline plan-button" data-plan="custom">
               اطلب الباقة
             </a>
-
           </article>
 
         </div>
@@ -486,18 +653,15 @@
         </p>
 
       </div>
-
     </section>
 
     <!-- الطلبات وحاسبة الأسعار -->
     <section class="section order-section" id="order">
-
       <div class="container order-layout">
 
         <div class="section-heading reveal">
-
           <div class="section-kicker">
-            <span>06</span><i></i><span>ابدأ من هنا</span>
+            <span>07</span><i></i><span>ابدأ من هنا</span>
           </div>
 
           <h2>
@@ -516,38 +680,24 @@
               كل مشروع له احتياجاته؛ شاركنا التفاصيل لنقترح عليك نقطة بداية مناسبة.
             </p>
           </div>
-
         </div>
 
         <form class="order-form" id="orderForm">
 
           <div class="form-row">
-
             <label>
               <span>الاسم</span>
-              <input
-                name="name"
-                type="text"
-                required
-                placeholder="الاسم بالكامل"
-              >
+              <input name="name" type="text" required placeholder="الاسم بالكامل">
             </label>
 
             <label>
               <span>رقم الهاتف</span>
-              <input
-                name="phone"
-                type="tel"
-                required
-                placeholder="01xxxxxxxxx"
-              >
+              <input name="phone" type="tel" required placeholder="01xxxxxxxxx">
             </label>
-
           </div>
 
           <label>
             <span>الخدمة المطلوبة</span>
-
             <select name="service" required>
               <option value="">اختر الخدمة</option>
               <option value="إنشاء وتطوير موقع">إنشاء وتطوير موقع</option>
@@ -559,7 +709,6 @@
 
           <label>
             <span>الباقة</span>
-
             <select name="plan" id="planSelect">
               <option value="">لم أحدد بعد</option>
               <option value="starter">الباقة الأساسية - 1500 جنيه</option>
@@ -591,21 +740,10 @@
               </span>
 
               <select id="extraWork">
-                <option value="0" data-calculator-i18n="noExtra">
-                  بدون شغل إضافي
-                </option>
-
-                <option value="150" data-calculator-i18n="simpleExtra">
-                  تعديلات بسيطة - 150 جنيه / ساعة
-                </option>
-
-                <option value="200" data-calculator-i18n="designExtra">
-                  تصميم وتطوير صفحات - 200 جنيه / ساعة
-                </option>
-
-                <option value="250" data-calculator-i18n="programmingExtra">
-                  برمجة وظائف أو أنظمة - 250 جنيه / ساعة
-                </option>
+                <option value="0" data-calculator-i18n="noExtra">بدون شغل إضافي</option>
+                <option value="150" data-calculator-i18n="simpleExtra">تعديلات بسيطة - 150 جنيه / ساعة</option>
+                <option value="200" data-calculator-i18n="designExtra">تصميم وتطوير صفحات - 200 جنيه / ساعة</option>
+                <option value="250" data-calculator-i18n="programmingExtra">برمجة وظائف أو أنظمة - 250 جنيه / ساعة</option>
               </select>
             </label>
 
@@ -614,42 +752,24 @@
                 عدد ساعات الشغل الإضافي
               </span>
 
-              <input
-                type="number"
-                id="extraHours"
-                min="1"
-                max="500"
-                value="1"
-                disabled
-              >
+              <input type="number" id="extraHours" min="1" max="500" value="1" disabled>
             </label>
 
             <div class="calculator-result">
-
               <div>
-                <span data-calculator-i18n="basePriceLabel">
-                  سعر الباقة
-                </span>
-
+                <span data-calculator-i18n="basePriceLabel">سعر الباقة</span>
                 <strong id="basePrice">0 جنيه</strong>
               </div>
 
               <div>
-                <span data-calculator-i18n="extraPriceLabel">
-                  سعر الشغل الإضافي
-                </span>
-
+                <span data-calculator-i18n="extraPriceLabel">سعر الشغل الإضافي</span>
                 <strong id="extraPrice">0 جنيه</strong>
               </div>
 
               <div class="total-price">
-                <span data-calculator-i18n="totalPriceLabel">
-                  الإجمالي التقديري
-                </span>
-
+                <span data-calculator-i18n="totalPriceLabel">الإجمالي التقديري</span>
                 <strong id="totalPrice">0 جنيه</strong>
               </div>
-
             </div>
 
             <p class="calculator-note" data-calculator-i18n="calculatorNote">
@@ -661,12 +781,7 @@
 
           <label>
             <span>تفاصيل المشروع</span>
-
-            <textarea
-              name="details"
-              rows="4"
-              placeholder="احكيلنا باختصار عن فكرتك..."
-            ></textarea>
+            <textarea name="details" rows="4" placeholder="احكيلنا باختصار عن فكرتك..."></textarea>
           </label>
 
           <button type="submit" class="button button-primary submit-button">
@@ -681,20 +796,16 @@
           <p class="form-feedback" id="formFeedback" role="status"></p>
 
         </form>
-
       </div>
-
     </section>
 
     <!-- التواصل -->
     <section class="contact-section section" id="contact">
-
       <div class="container contact-box">
 
         <div>
-
           <div class="section-kicker">
-            <span>07</span><i></i><span>تواصل معنا</span>
+            <span>08</span><i></i><span>تواصل معنا</span>
           </div>
 
           <h2>
@@ -705,55 +816,45 @@
           <p>
             عندك استفسار أو فكرة مشروع؟ تواصل معنا وابدأ أول خطوة.
           </p>
-
         </div>
 
         <div class="contact-links">
 
           <a href="#" id="whatsappLink" target="_blank" rel="noopener">
             <span class="contact-icon">✆</span>
-
             <span>
               <small>واتساب</small>
               <b>راسلنا مباشرة</b>
             </span>
-
             <i>↗</i>
           </a>
 
           <a href="mailto:masartechh@gmail.com">
             <span class="contact-icon">✉</span>
-
             <span>
               <small>البريد الإلكتروني</small>
               <b>masartechh@gmail.com</b>
             </span>
-
             <i>↗</i>
           </a>
 
           <a href="#" id="socialLink" target="_blank" rel="noopener">
             <span class="contact-icon">◎</span>
-
             <span>
               <small>السوشيال ميديا</small>
               <b>تابع جديدنا</b>
             </span>
-
             <i>↗</i>
           </a>
 
         </div>
-
       </div>
-
     </section>
 
   </main>
 
   <!-- Footer -->
   <footer class="footer">
-
     <div class="container footer-inner">
 
       <a class="brand" href="#home">
@@ -773,7 +874,6 @@
       </small>
 
     </div>
-
   </footer>
 
   <button class="back-top" id="backTop" aria-label="Back to top">
