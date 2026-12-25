@@ -25,8 +25,8 @@ function setMode(next) {
     : "اكتب بريدك الإلكتروني وهنبعتلك كود تحقق.";
 
   // Switching tabs always returns to the email form, so the user can change mode/email.
-  $("emailForm").hidden = false;
-  $("otpForm").hidden = true;
+  $("emailForm").style.display = "grid";
+  $("otpForm").style.display = "none";
   $("otp").value = "";
   $("sendCode").textContent = mode === "signup" ? "إنشاء الحساب وإرسال الكود" : "إرسال كود التحقق";
   message("");
@@ -59,8 +59,8 @@ async function sendOtp() {
       return;
     }
 
-    $("emailForm").hidden = true;
-    $("otpForm").hidden = false;
+    $("emailForm").style.display = "none";
+    $("otpForm").style.display = "grid";
     $("otp").focus();
     message("تم إرسال طلب الكود إلى " + email + ". افحص صندوق الوارد والرسائل غير المرغوب فيها، ثم اكتب الكود هنا.");
   } catch (error) {
@@ -104,8 +104,8 @@ $("signOut").addEventListener("click", async () => {
   if (error) return message(error.message, true);
   $("accountView").hidden = true;
   $("authFormView").hidden = false;
-  $("otpForm").hidden = true;
-  $("emailForm").hidden = false;
+  $("otpForm").style.display = "none";
+  $("emailForm").style.display = "grid";
   $("otp").value = "";
   setMode("login");
   message("تم تسجيل الخروج.");
