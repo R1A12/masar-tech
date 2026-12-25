@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <title>دخول وحساب جديد | MASAR TECH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <a class="auth-brand" href="index.html"><span class="brand-mark">M<span>T</span></span><span>MASAR <b>TECH</b></span></a>
+    <section class="auth-card">
+      <a class="auth-back" href="index.html">→ العودة للموقع</a>
+      <div id="authFormView">
+        <div class="auth-kicker">MASAR TECH ACCOUNT</div>
+        <h1 id="authTitle">دخول إلى حسابك</h1>
+        <p class="auth-subtitle" id="authSubtitle">اكتب بريدك الإلكتروني وهنبعتلك كود تحقق.</p>
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" id="loginTab">تسجيل الدخول</button>
+          <button type="button" class="auth-tab" id="signupTab">إنشاء حساب</button>
+        </div>
+        <form id="emailForm" class="auth-form">
+          <label id="nameWrap" hidden>الاسم بالكامل<input id="fullName" type="text" maxlength="80" autocomplete="name" placeholder="اسمك"></label>
+          <label>البريد الإلكتروني<input id="email" type="email" required autocomplete="email" placeholder="name@example.com"></label>
+          <button class="button button-primary auth-submit" id="sendCode" type="submit">إرسال كود التحقق</button>
+        </form>
+        <form id="otpForm" class="auth-form" hidden>
+          <label>كود التحقق<input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" required placeholder="••••••"></label>
+          <button class="button button-primary auth-submit" type="submit">تأكيد الكود</button>
+          <button class="auth-resend" id="resendCode" type="button">إرسال كود جديد</button>
+        </form>
+        <p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
+        <p class="auth-privacy">لن نطلب منك كلمة مرور. لا تشارك كود التحقق مع أي شخص.</p>
+      </div>
+      <div id="accountView" hidden>
+        <div class="auth-kicker">YOUR ACCOUNT</div>
+        <h1>أهلًا بيك</h1>
+        <p class="auth-subtitle" id="accountEmail"></p>
+        <button class="button button-primary auth-submit" id="signOut" type="button">تسجيل الخروج</button>
+      </div>
+    </section>
+    <p class="auth-footer">© MASAR TECH</p>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth.js"></script>
+</body>
+</html>
