@@ -12,7 +12,7 @@
 // ============================================
 
 const CONFIG = {
-    whatsappNumber: "201042288761",
+    whatsappNumber: "201207049602",
     socialUrl: "https://instagram.com/"
 };
 
