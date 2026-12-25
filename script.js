@@ -13,7 +13,7 @@
 
 const CONFIG = {
     whatsappNumber: "201207049602",
-    socialUrl: "https://instagram.com/"
+    socialUrl: "https://www.instagram.com/masartechh/"
 };
 
 // ============================================
