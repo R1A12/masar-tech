@@ -1,3 +1,7 @@
+(() => {
+  if (window.__MASAR_AUTH_INITIALIZED__) return;
+  window.__MASAR_AUTH_INITIALIZED__ = true;
+
 "use strict";
 
 // Public browser key only. Never place a Supabase secret/service_role key here.
@@ -61,6 +65,8 @@ async function sendOtp() {
       return;
     }
 
+    $("emailForm").hidden = false;
+    $("otpForm").hidden = false;
     $("emailForm").style.display = "grid";
     $("otpForm").style.display = "grid";
     $("otp").focus();
@@ -122,3 +128,5 @@ supabase.auth.onAuthStateChange((_event, session) => {
 });
 
 setMode("login");
+
+})();
