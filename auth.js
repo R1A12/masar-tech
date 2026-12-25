@@ -25,6 +25,8 @@ function setMode(next) {
     : "اكتب بريدك الإلكتروني وهنبعتلك كود تحقق.";
 
   // Switching tabs always returns to the email form, so the user can change mode/email.
+  $("emailForm").hidden = false;
+  $("otpForm").hidden = false;
   $("emailForm").style.display = "grid";
   $("otpForm").style.display = "grid";
   $("otp").value = "";
