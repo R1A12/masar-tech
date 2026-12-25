@@ -89,7 +89,7 @@ $("emailForm").addEventListener("submit", async event => {
 $("otpForm").addEventListener("submit", async event => {
   event.preventDefault();
   const token = $("otp").value.trim();
-  if (!/^[0-9]{6}$/.test(token)) return message("اكتب كود التحقق المكوّن من 6 أرقام.", true);
+  if (!/^[0-9]{8}$/.test(token)) return message("اكتب كود التحقق المكوّن من 8 أرقام.", true);
 
   message("بنتأكد من الكود...");
   try {
