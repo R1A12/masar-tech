@@ -1,5 +1,5 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap');
 
 :root {
   --bg: #080d18;
@@ -2090,4 +2090,37 @@ footer p,.site-footer p { color: #aab5c5; }
 }
 @media (prefers-reduced-motion: reduce) {
   .dashboard-card { transform: none; }
+}
+
+
+/* MASAR TECH — typography and text contrast */
+:root { --font: 'Alexandria', sans-serif; }
+body, button, input, select, textarea { font-family: 'Alexandria', sans-serif; }
+body[dir="ltr"], body[dir="ltr"] button, body[dir="ltr"] input,
+body[dir="ltr"] select, body[dir="ltr"] textarea { font-family: 'Inter', sans-serif; }
+body { color: #182235; }
+p { color: #566174; }
+.hero h1, .section-heading h2, .contact-box h2 { color: #172033; font-weight: 800; }
+.hero-description, .about-copy > p, .section-heading > p,
+.portfolio-content p, .price-card > p, .pricing-note { color: #566174; }
+.nav-links a { color: #354156; font-weight: 600; }
+.eyebrow, .section-kicker { color: #b6532e; font-weight: 700; }
+.feature-card h3, .price-card .plan-name, .portfolio-content h3 { color: #172033; font-weight: 700; }
+.feature-card p, .price-card li, .order-aside p { color: #566174; }
+.order-section { color: #f7f8fb; }
+.order-section h2, .order-section h3 { color: #fff; }
+.order-section p, .order-section .section-kicker { color: #d0d7e2; }
+.order-form label, .calculator-box label { color: #263247; }
+.order-form input, .order-form select, .order-form textarea,
+.calculator-box input, .calculator-box select {
+  color: #182235 !important; background: #fff !important;
+}
+.order-form input::placeholder, .order-form textarea::placeholder,
+.calculator-box input::placeholder { color: #7b8493; }
+.contact-links a { color: #182235; }
+.contact-links a small { color: #687386; }
+.contact-links a b { color: #182235; }
+.footer, footer { color: #f3f5f8; }
+@media (max-width: 800px) {
+  .nav-links a { font-weight: 600; }
 }
