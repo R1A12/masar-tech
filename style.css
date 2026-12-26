@@ -1752,3 +1752,37 @@ body[dir="ltr"] .contact-links a:hover {
     padding: 3px !important;
   }
 }
+
+/* MASAR TECH — refined visual identity */
+:root{--bg:#070b14;--bg2:#0b1322;--card:#101c30;--card2:#0d192b;--text:#f4f7ff;--muted:#a4b2c8;--blue:#568cff;--cyan:#55d9e8;--line:rgba(145,177,225,.16);--container:1180px}
+body{background:radial-gradient(ellipse at 80% 0%,rgba(46,105,190,.10),transparent 34rem),var(--bg)}
+.site-header{background:rgba(7,11,20,.84);border-bottom-color:rgba(145,177,225,.10)}
+.brand-mark{border-radius:14px;background:linear-gradient(145deg,#6b9cff,#2453a4 72%);box-shadow:0 8px 28px rgba(53,111,220,.28)}
+.hero{min-height:790px;background:radial-gradient(ellipse at 78% 42%,rgba(42,111,218,.14),transparent 34%),linear-gradient(180deg,#080e1b 0%,#070b14 100%)}
+.hero-grid{opacity:.65;background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 78%)}
+.hero h1{max-width:700px;font-size:clamp(46px,6vw,78px);line-height:1.18}
+.hero-description{max-width:560px;font-size:14px;line-height:2.2;color:#aab8ce}
+.gradient-text{background:linear-gradient(100deg,#f3f7ff 5%,#75a9ff 48%,#58dce8 100%);-webkit-background-clip:text;background-clip:text}
+.dashboard-card{border-color:rgba(98,159,255,.30);background:linear-gradient(145deg,rgba(19,37,64,.98),rgba(8,17,31,.98));box-shadow:0 35px 90px rgba(0,0,0,.42),0 0 55px rgba(57,125,235,.12)}
+.dash-top{background:rgba(5,12,23,.65)}
+.floating-chip{border-color:rgba(103,164,255,.30);background:rgba(15,30,51,.94);backdrop-filter:blur(12px)}
+.section{padding-top:120px;padding-bottom:120px}
+.about-section,.pricing-section{background:radial-gradient(ellipse at 12% 50%,rgba(37,91,165,.09),transparent 40%),linear-gradient(180deg,#0a1220,#0b1424)}
+.section-heading h2{letter-spacing:-.8px}
+.feature-card,.price-card,.order-form,.portfolio-card{border-color:rgba(113,157,220,.17);background:linear-gradient(145deg,rgba(17,30,50,.96),rgba(10,19,33,.98));box-shadow:0 12px 35px rgba(0,0,0,.12)}
+.feature-card{min-height:235px;padding:30px;border-radius:17px}
+.feature-card:hover,.portfolio-card:hover,.price-card:hover{border-color:rgba(89,157,255,.62);box-shadow:0 22px 55px rgba(0,0,0,.28),0 0 25px rgba(59,129,226,.08)}
+.feature-icon{background:linear-gradient(145deg,#1d477b,#132b49);border-color:rgba(91,166,239,.30)}
+.button{border-radius:12px}
+.button-primary{background:linear-gradient(110deg,#3978ed,#327fdb 58%,#22a9c4);box-shadow:0 12px 30px rgba(43,111,220,.22)}
+.button-primary:hover{box-shadow:0 16px 38px rgba(43,111,220,.34)}
+.stats-strip{border-radius:18px;background:linear-gradient(120deg,#12243d,#0d192b)}
+.portfolio-section{background:radial-gradient(ellipse at 50% 15%,rgba(39,100,183,.10),transparent 42%),#080d18}
+.portfolio-card{border-radius:22px}
+.portfolio-content{padding:28px}
+.portfolio-content p{font-size:14px;line-height:2.1}
+.contact-box{border-color:rgba(93,151,230,.30);background:radial-gradient(ellipse at 10% 10%,rgba(49,111,205,.20),transparent 52%),linear-gradient(125deg,#132641,#0b1627);box-shadow:0 25px 65px rgba(0,0,0,.18)}
+.footer{background:#060a12}
+.footer .brand-name small{letter-spacing:.8px}
+@media(max-width:800px){.hero{min-height:auto}.hero h1{font-size:clamp(42px,10vw,62px)}.section{padding-top:82px;padding-bottom:82px}.feature-card{min-height:205px}}
+@media(prefers-reduced-motion:reduce){.feature-card:hover,.portfolio-card:hover,.price-card:hover{transform:none}}
