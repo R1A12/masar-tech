@@ -2084,3 +2084,15 @@ input:focus,select:focus,textarea:focus{
     font-size:13px !important;
   }
 }
+
+
+/* MOBILE HEADER: scroll away with the page instead of following the visitor */
+@media (max-width: 800px) {
+  .site-header {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    width: 100%;
+  }
+}
