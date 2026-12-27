@@ -1049,7 +1049,40 @@
     #masarLoginNotice{position:fixed;top:90px;left:50%;transform:translateX(-50%);z-index:100001;padding:12px 22px;border:1px solid #48d6e8;border-radius:12px;background:#102b3d;color:#eaffff;font:700 13px Cairo,sans-serif;box-shadow:0 10px 30px #0008}
     @media(max-width:800px){.masar-user-dropdown{right:auto;left:0}}
   </style>
-  <div id="masarLoginNotice" role="status" hidden></div>
+  
+<div class="masar-profile-overlay" id="masarProfileOverlay" hidden>
+<section class="masar-profile-modal" role="dialog" aria-modal="true">
+<button class="masar-profile-close" id="masarProfileClose" type="button">×</button>
+<div class="masar-profile-cover"><span>MASAR TECH</span></div>
+<div class="masar-profile-content">
+<div class="masar-profile-top"><div class="masar-profile-photo" id="masarModalAvatar">MT</div><div class="masar-profile-title"><h2 id="masarModalName">حسابي</h2><span id="masarModalUsername"></span></div></div>
+<p class="masar-profile-bio" id="masarModalBio">مرحبًا بك في ملفك الشخصي.</p>
+<div class="masar-profile-data">
+<div><small>البريد الإلكتروني</small><strong id="masarModalEmail">—</strong></div>
+<div><small>اسم المستخدم</small><strong id="masarModalUserValue">—</strong></div>
+<div><small>تاريخ الانضمام</small><strong id="masarModalJoined">—</strong></div>
+</div>
+<div class="masar-profile-buttons"><a href="auth.html?edit=1">تعديل الملف الشخصي</a><button id="masarModalSignOut" type="button">تسجيل الخروج</button></div>
+</div></section></div>
+<style>
+.masar-profile-overlay{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:20px;background:#02070fc7;backdrop-filter:blur(11px);-webkit-backdrop-filter:blur(11px)}
+.masar-profile-overlay[hidden]{display:none}.masar-profile-modal{position:relative;width:min(100%,620px);max-height:86vh;overflow:auto;border:1px solid #365779;border-radius:22px;background:#0e1a2b;color:#f1f6ff;box-shadow:0 30px 100px #000b;animation:masarModalIn .24s ease}
+@keyframes masarModalIn{from{opacity:0;transform:translateY(15px) scale(.97)}to{opacity:1;transform:none}}
+.masar-profile-close{position:absolute;z-index:2;top:12px;left:14px;width:36px;height:36px;border:1px solid #ffffff45;border-radius:50%;background:#071321bb;color:#fff;font-size:25px;cursor:pointer}
+.masar-profile-cover{height:175px;display:flex;align-items:end;padding:20px 25px;background:radial-gradient(circle at 75% 15%,#287ca1aa,transparent 35%),linear-gradient(120deg,#10264a,#145477,#101d36)}
+.masar-profile-cover span{font:800 11px Inter,sans-serif;letter-spacing:4px;color:#d5f8ff}
+.masar-profile-content{padding:0 28px 27px}.masar-profile-top{display:flex;align-items:end;gap:16px;margin-top:-53px;position:relative}
+.masar-profile-photo{width:108px;height:108px;flex:none;border:5px solid #0e1a2b;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:#21466c;color:#a9edff;font-size:27px;font-weight:900}
+.masar-profile-photo img{width:100%;height:100%;object-fit:cover}.masar-profile-title{padding-bottom:8px}.masar-profile-title h2{margin:0 0 3px;font-size:23px;color:#fff}.masar-profile-title span{font-size:12px;color:#71d9e8}
+.masar-profile-bio{margin:20px 0;padding:15px 0;border-block:1px solid #29415d;color:#c4d2e4;font-size:13px;line-height:1.9;white-space:pre-wrap}
+.masar-profile-data{display:grid;grid-template-columns:1fr 1fr;gap:10px}.masar-profile-data>div{padding:12px;border:1px solid #263e5b;border-radius:11px;background:#0a1423;min-width:0}
+.masar-profile-data small{display:block;color:#87a2c3;font-size:10px}.masar-profile-data strong{display:block;margin-top:5px;color:#f2f7ff;font-size:12px;overflow-wrap:anywhere}
+.masar-profile-buttons{display:flex;gap:10px;margin-top:18px}.masar-profile-buttons a,.masar-profile-buttons button{flex:1;text-align:center;padding:11px;border-radius:10px;font:700 12px Cairo,sans-serif;text-decoration:none;cursor:pointer}
+.masar-profile-buttons a{background:linear-gradient(110deg,#3979ed,#22a9c4);color:#fff}.masar-profile-buttons button{border:1px solid #365779;background:#14243a;color:#dceaff}
+body.masar-modal-open{overflow:hidden}
+@media(max-width:520px){.masar-profile-overlay{padding:12px}.masar-profile-modal{border-radius:17px;max-height:90vh}.masar-profile-cover{height:140px}.masar-profile-content{padding:0 17px 20px}.masar-profile-photo{width:88px;height:88px}.masar-profile-data{grid-template-columns:1fr}.masar-profile-buttons{flex-direction:column}}
+</style>
+<div id="masarLoginNotice" role="status" hidden></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="home-auth.js?v=20261227-home-account"></script>
 
