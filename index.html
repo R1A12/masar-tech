@@ -309,7 +309,19 @@
       </div>
 
       <div class="nav-actions">
-        <a class="button button-small button-outline" href="auth.html">دخول / حسابي</a>
+        <div class="masar-user-menu" id="masarUserMenu" hidden>
+            <button class="masar-user-trigger" id="masarUserTrigger" type="button">
+              <span class="masar-user-avatar" id="masarNavAvatar">MT</span>
+              <span id="masarNavName">حسابي</span>
+              <span aria-hidden="true">⌄</span>
+            </button>
+            <div class="masar-user-dropdown" id="masarUserDropdown" hidden>
+              <div class="masar-user-details"><strong id="masarMenuName"></strong><small id="masarMenuEmail"></small></div>
+              <a href="auth.html">الملف الشخصي</a>
+              <button type="button" id="masarHomeSignOut">تسجيل الخروج</button>
+            </div>
+          </div>
+          <a class="button button-small button-outline" id="masarLoginLink" href="auth.html">دخول / حسابي</a>
         <button class="language-switch" id="languageSwitch" type="button">EN</button>
         <a class="button button-small button-outline" href="#order" data-i18n="navCta">ابدأ مشروعك</a>
       </div>
@@ -1026,6 +1038,20 @@
       window.setTimeout(hideLoader, 15000);
     })();
   </script>
+
+
+  <style id="masar-account-nav-style">
+    .masar-user-menu{position:relative}.masar-user-trigger{display:flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid #29496c;border-radius:12px;background:#101d30;color:#eaf4ff;font:700 12px Cairo,sans-serif;cursor:pointer}
+    .masar-user-avatar{width:30px;height:30px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:#21466c;color:#fff;font-weight:800}
+    .masar-user-avatar img{width:100%;height:100%;object-fit:cover}.masar-user-dropdown{position:absolute;top:calc(100% + 10px);right:0;z-index:10000;min-width:210px;padding:10px;border:1px solid #29496c;border-radius:14px;background:#101d30;box-shadow:0 14px 35px #0008}
+    .masar-user-dropdown a,.masar-user-dropdown button{display:block;width:100%;padding:10px;border:0;border-radius:8px;background:transparent;color:#dceaff;text-align:right;text-decoration:none;font:600 12px Cairo,sans-serif;cursor:pointer}
+    .masar-user-dropdown a:hover,.masar-user-dropdown button:hover{background:#1b3452}.masar-user-details{padding:8px 10px;border-bottom:1px solid #29496c;margin-bottom:5px;color:#fff}.masar-user-details small{display:block;color:#9eb4d0;direction:ltr;text-align:right;margin-top:3px}
+    #masarLoginNotice{position:fixed;top:90px;left:50%;transform:translateX(-50%);z-index:100001;padding:12px 22px;border:1px solid #48d6e8;border-radius:12px;background:#102b3d;color:#eaffff;font:700 13px Cairo,sans-serif;box-shadow:0 10px 30px #0008}
+    @media(max-width:800px){.masar-user-dropdown{right:auto;left:0}}
+  </style>
+  <div id="masarLoginNotice" role="status" hidden></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="home-auth.js?v=20261227-home-account"></script>
 
 </body>
 </html>
