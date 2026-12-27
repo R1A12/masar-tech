@@ -9,7 +9,7 @@
   const $ = id => document.getElementById(id);
   let mode = "login";
   let currentUser = null;
-  let selectedAvatar = null;
+  let selectedAvatar = null;\n  let selectedCover = null;
   let profileEditing = false;
   const BUCKET = "avatars";
 
@@ -45,6 +45,10 @@
     $("displayName").value = m.display_name || m.full_name || "";
     $("description").value = m.description || "";
     selectedAvatar = null;
+    selectedCover = null;
+    $("coverFile").value = "";
+    $("coverPreview").style.backgroundImage = m.banner_url ? 'url("' + m.banner_url + '")' : "";
+    $("coverPreview").innerHTML = m.banner_url ? "" : "<span>معاينة البانر</span>";
     $("avatarFile").value = "";
     $("avatarPreview").innerHTML = m.avatar_url ? '<img alt="الصورة الشخصية">' : "<span>+</span>";
     if (m.avatar_url) $("avatarPreview").querySelector("img").src = m.avatar_url;
@@ -141,6 +145,17 @@
     message("profileMessage", "");
   });
 
+  $("coverFile").addEventListener("change", event => {
+    const file = event.target.files?.[0];
+    if (!file) { selectedCover = null; return; }
+    if (!["image/png","image/jpeg","image/webp"].includes(file.type)) { event.target.value = ""; return message("profileMessage", "اختار صورة PNG أو JPG أو WEBP.", true); }
+    if (file.size > 2 * 1024 * 1024) { event.target.value = ""; return message("profileMessage", "حجم البانر لازم يكون أقل من 2MB.", true); }
+    selectedCover = file;
+    const reader = new FileReader();
+    reader.onload = () => { $("coverPreview").style.backgroundImage = 'url("' + reader.result + '")'; $("coverPreview").innerHTML = ""; };
+    reader.readAsDataURL(file);
+    message("profileMessage", "");
+  });
   async function saveProfile(skip = false) {
     if (!currentUser) return;
     const button = $("saveProfile");
@@ -154,7 +169,7 @@
     message("profileMessage", "جاري حفظ بياناتك...");
     try {
       const old = profileFrom(currentUser);
-      let avatarUrl = old.avatar_url || "";
+      let avatarUrl = old.avatar_url || "";\n      let bannerUrl = old.banner_url || "";
       if (!skip && selectedAvatar) {
         const ext = selectedAvatar.type === "image/png" ? "png" : selectedAvatar.type === "image/webp" ? "webp" : "jpg";
         const path = currentUser.id + "/avatar-" + Date.now() + "." + ext;
@@ -163,12 +178,20 @@
         const { data } = supabase.storage.from(BUCKET).getPublicUrl(path);
         avatarUrl = data.publicUrl;
       }
+      if (!skip && selectedCover) {
+        const ext = selectedCover.type === "image/png" ? "png" : selectedCover.type === "image/webp" ? "webp" : "jpg";
+        const path = currentUser.id + "/banner-" + Date.now() + "." + ext;
+        const { error: uploadError } = await supabase.storage.from(BUCKET).upload(path, selectedCover, { upsert: true, contentType: selectedCover.type });
+        if (uploadError) throw uploadError;
+        const { data } = supabase.storage.from(BUCKET).getPublicUrl(path);
+        bannerUrl = data.publicUrl;
+      }
       const updates = skip ? { profile_completed: true } : {
         full_name: old.full_name || $("displayName").value.trim(),
         display_name: $("displayName").value.trim() || old.full_name || "",
         username: $("username").value.trim(),
         description: $("description").value.trim(),
-        avatar_url: avatarUrl,
+        avatar_url: avatarUrl,\n        banner_url: bannerUrl,
         profile_completed: true
       };
       const { data, error } = await supabase.auth.updateUser({ data: { ...old, ...updates } });
