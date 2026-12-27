@@ -2174,3 +2174,42 @@ input:focus,select:focus,textarea:focus{
     display: flex !important;
   }
 }
+
+
+/* LOGIN LINK: visible and styled on desktop and mobile */
+.site-header .mobile-login-link,
+.site-header .mobile-login-link:visited {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 auto !important;
+  min-height: 40px !important;
+  height: 40px !important;
+  box-sizing: border-box !important;
+  padding: 0 14px !important;
+  border: 1px solid rgba(105,164,255,.38) !important;
+  border-radius: 10px !important;
+  color: #dceaff !important;
+  background: linear-gradient(145deg,#203d65,#0b192d) !important;
+  box-shadow: 0 4px 0 #050c18,0 7px 14px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.12) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  text-decoration: none !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.site-header .mobile-login-link:hover {
+  color: #fff !important;
+  border-color: rgba(72,214,232,.75) !important;
+  background: linear-gradient(145deg,#285b91,#102943) !important;
+}
+@media(max-width:800px) {
+  .site-header .mobile-login-link {
+    min-height: 38px !important;
+    height: 38px !important;
+    padding: 0 11px !important;
+    font-size: 11px !important;
+  }
+}
