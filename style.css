@@ -2096,3 +2096,61 @@ input:focus,select:focus,textarea:focus{
 @media(prefers-reduced-motion:reduce){
   .site-header .nav-links a::after{transition:none}
 }
+
+
+/* FINAL NAV OVERRIDE: keep navigation links clean and consistent */
+.site-header .nav-links a,
+.site-header .nav-links a:hover,
+.site-header .nav-links a:active,
+.site-header .nav-links a:focus{
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  min-height:38px !important;
+  height:auto !important;
+  padding:0 3px !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  text-shadow:none !important;
+  transform:none !important;
+  color:#b8c6da !important;
+  font-size:clamp(10px,.85vw,12px) !important;
+  font-weight:700 !important;
+  white-space:nowrap !important;
+}
+.site-header .nav-links a:hover{color:#fff !important}
+.site-header .nav-links a::after{
+  display:block !important;
+  content:"" !important;
+  width:0;
+  height:2px;
+  position:absolute;
+  bottom:1px;
+  left:50%;
+  border:0 !important;
+  border-radius:3px;
+  background:linear-gradient(90deg,#4e8cff,#48d6e8) !important;
+  box-shadow:none !important;
+  transform:translateX(-50%);
+}
+.site-header .nav-links a:hover::after{width:100%}
+@media(max-width:800px){
+  .site-header .nav-links{align-items:stretch !important;gap:8px !important}
+  .site-header .nav-links a,
+  .site-header .nav-links a:hover,
+  .site-header .nav-links a:active{
+    display:flex !important;
+    width:100% !important;
+    min-height:42px !important;
+    height:42px !important;
+    justify-content:center !important;
+    padding:0 12px !important;
+    border:1px solid rgba(130,169,225,.12) !important;
+    border-radius:9px !important;
+    background:rgba(20,37,61,.45) !important;
+    font-size:13px !important;
+  }
+  .site-header .nav-links a::after{display:none !important}
+}
