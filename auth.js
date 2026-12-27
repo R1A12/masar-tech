@@ -9,7 +9,8 @@
   const $ = id => document.getElementById(id);
   let mode = "login";
   let currentUser = null;
-  let selectedAvatar = null;\n  let selectedCover = null;
+  let selectedAvatar = null;
+  let selectedCover = null;
   let profileEditing = false;
   const BUCKET = "avatars";
 
@@ -169,7 +170,8 @@
     message("profileMessage", "جاري حفظ بياناتك...");
     try {
       const old = profileFrom(currentUser);
-      let avatarUrl = old.avatar_url || "";\n      let bannerUrl = old.banner_url || "";
+      let avatarUrl = old.avatar_url || "";
+      let bannerUrl = old.banner_url || "";
       if (!skip && selectedAvatar) {
         const ext = selectedAvatar.type === "image/png" ? "png" : selectedAvatar.type === "image/webp" ? "webp" : "jpg";
         const path = currentUser.id + "/avatar-" + Date.now() + "." + ext;
@@ -191,7 +193,8 @@
         display_name: $("displayName").value.trim() || old.full_name || "",
         username: $("username").value.trim(),
         description: $("description").value.trim(),
-        avatar_url: avatarUrl,\n        banner_url: bannerUrl,
+        avatar_url: avatarUrl,
+        banner_url: bannerUrl,
         profile_completed: true
       };
       const { data, error } = await supabase.auth.updateUser({ data: { ...old, ...updates } });
