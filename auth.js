@@ -174,6 +174,11 @@
       const { data, error } = await supabase.auth.updateUser({ data: { ...old, ...updates } });
       if (error) throw error;
       currentUser = data.user;
+      if (skip) {
+        sessionStorage.setItem("masarLoginNotice", "تم تسجيل الدخول بنجاح");
+        window.location.replace("index.html?welcome=1");
+        return;
+      }
       showAccount(currentUser);
     } catch (error) {
       message("profileMessage", error?.message || "تعذر حفظ الملف الشخصي.", true);
