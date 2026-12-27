@@ -19,8 +19,11 @@
     const badge = $("masarVerifiedBadge");
     const admin = $("masarVerificationAdmin");
     if (admin) { const username = String(user?.user_metadata?.username || "").replace(/^@/, "").trim().toLowerCase(); admin.hidden = !(user && (user.id === "63672571-3cdd-4221-8c2b-5912f152db57" || username === "masartech")); }
-    if (badge) badge.hidden = true;
-    if (!user) return;
+    if (badge && window.masarJustVerifiedUserId === user?.id) {
+      badge.hidden = false;
+      return;
+    }
+    if (!user) { if (badge) badge.hidden = true; return; }
     const { data, error } = await client.from("verified_accounts").select("user_id").eq("user_id", user.id).maybeSingle();
     if (!error && badge) badge.hidden = !data;
   }
@@ -87,10 +90,10 @@
       if (!data?.success) throw new Error("لم يتم توثيق الحساب.");
       message.textContent = "تم توثيق الحساب بنجاح ✓";
       if (data.user_id === window.masarCurrentUser?.id) {
+        window.masarJustVerifiedUserId = data.user_id;
         const badge = $("masarVerifiedBadge");
         if (badge) badge.hidden = false;
       }
-      await refreshVerification(window.masarCurrentUser);
     } catch (error) {
       message.textContent = error.message || "تعذر توثيق الحساب.";
     } finally {
