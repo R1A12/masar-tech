@@ -239,7 +239,18 @@
     <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
     <link rel="shortcut icon" href="favicon.svg?v=2">
 
-  <style id="masar-loader-styles">
+
+  <style id="masar-ambient-motion">
+    .masar-ambient-motion{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden;opacity:.55;--mx:0px;--my:0px}
+    .masar-ambient-motion::before,.masar-ambient-motion::after{content:"";position:absolute;width: min(38vw,430px);height:min(38vw,430px);border-radius:50%;filter:blur(75px);will-change:transform}
+    .masar-ambient-motion::before{top:8%;left:-12%;background:radial-gradient(circle,#287bdb38 0,transparent 68%);animation:masarDriftOne 24s ease-in-out infinite alternate;transform:translate(var(--mx),var(--my))}
+    .masar-ambient-motion::after{right:-13%;bottom:5%;background:radial-gradient(circle,#36d5e638 0,transparent 68%);animation:masarDriftTwo 29s ease-in-out infinite alternate;transform:translate(calc(var(--mx)*-.65),calc(var(--my)*-.65))}
+    @keyframes masarDriftOne{0%{translate:0 0}100%{translate:55px 65px}}
+    @keyframes masarDriftTwo{0%{translate:0 0}100%{translate:-65px -45px}}
+    @media(max-width:700px){.masar-ambient-motion{opacity:.32}.masar-ambient-motion::before,.masar-ambient-motion::after{filter:blur(55px)}}
+    @media(prefers-reduced-motion:reduce){.masar-ambient-motion::before,.masar-ambient-motion::after{animation:none}}
+  </style>
+\n  <style id="masar-loader-styles">
     #masarLoader{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,#10294a 0,#080d18 48%,#050912 100%);opacity:1;visibility:visible;transition:opacity .9s cubic-bezier(.22,1,.36,1),visibility .9s ease}
     #masarLoader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
     .masar-loader-inner{text-align:center;padding:24px;animation:masarLoaderEnter .8s ease both}
@@ -979,6 +990,24 @@
   </button>
 
   <script src="script.js"></script>
+  <script>
+    (() => {
+      const layer = document.getElementById("masarAmbientMotion");
+      if (!layer || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      let frame = 0;
+      window.addEventListener("pointermove", (event) => {
+        if (event.pointerType === "touch") return;
+        if (frame) cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          const x = (event.clientX / window.innerWidth - .5) * 34;
+          const y = (event.clientY / window.innerHeight - .5) * 34;
+          layer.style.setProperty("--mx", x.toFixed(1) + "px");
+          layer.style.setProperty("--my", y.toFixed(1) + "px");
+        });
+      }, { passive: true });
+    })();
+  </script>
+
   <script>
     (() => {
       if (window.MASAR_LOADER_INITIALIZED) return;
