@@ -33,6 +33,12 @@
     $("masarModalEmail").textContent = user.email || "—";
     $("masarModalUserValue").textContent = m.username ? "@" + m.username : "غير محدد";
     $("masarModalJoined").textContent = user.created_at ? new Date(user.created_at).toLocaleDateString("ar-EG") : "—";
+    const cover = document.querySelector(".masar-profile-cover");
+    if (cover) {
+      cover.style.backgroundImage = m.banner_url ? 'linear-gradient(#07132155,#07132155),url("' + m.banner_url + '")' : "";
+      cover.style.backgroundSize = "cover";
+      cover.style.backgroundPosition = "center";
+    }
     const photo = $("masarModalAvatar");
     if (m.avatar_url) photo.innerHTML = '<img alt="" src="' + m.avatar_url + '">';
     else photo.textContent = "MT";
