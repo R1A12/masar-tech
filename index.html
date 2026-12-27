@@ -1019,6 +1019,34 @@
     ↑
   </button>
 
+  <script>
+    (() => {
+      const button = document.getElementById("menuToggle");
+      const menu = document.getElementById("navLinks");
+      if (!button || !menu || button.dataset.masarMenuReady === "1") return;
+      button.dataset.masarMenuReady = "1";
+      const closeMenu = () => {
+        menu.classList.remove("open");
+        button.setAttribute("aria-expanded", "false");
+      };
+      button.addEventListener("click", event => {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        const open = !menu.classList.contains("open");
+        menu.classList.toggle("open", open);
+        button.setAttribute("aria-expanded", String(open));
+      }, true);
+      menu.addEventListener("click", event => {
+        if (event.target.closest("a")) closeMenu();
+      });
+      document.addEventListener("click", event => {
+        if (!menu.contains(event.target) && !button.contains(event.target)) closeMenu();
+      });
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape") closeMenu();
+      });
+    })();
+  </script>
   <script src="script.js"></script>
   <script>
     (() => {
