@@ -337,9 +337,9 @@ const extraPriceElement = $("#extraPrice");
 const totalPriceElement = $("#totalPrice");
 
 const planPrices = {
-    starter: 1500,
-    growth: 3000,
-    custom: 6000
+    starter: 300,
+    growth: 500,
+    custom: 600
 };
 
 const MAX_EXTRA_HOURS = 500;
