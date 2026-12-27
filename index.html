@@ -267,6 +267,22 @@
     @keyframes masarLoaderEnter{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
     @media(prefers-reduced-motion:reduce){.masar-loader-inner{animation:none}.masar-loader-track span{animation:none;width:100%}#masarLoader{transition:none}}
   </style>
+<style id="masar-verification-section-style">
+#masarVerificationNav[hidden],#masarVerificationSection[hidden]{display:none!important}
+.masar-verification-card{max-width:620px;margin:30px auto 0;padding:28px;border:1px solid #294b70;border-radius:20px;background:linear-gradient(145deg,#10213a,#091525);box-shadow:0 20px 55px #0005;color:#eef6ff}
+.masar-verification-card label{display:block;margin-bottom:9px;color:#c8d9ee;font-weight:700}
+.masar-verification-input-wrap{display:flex;align-items:center;gap:10px;padding:0 14px;border:1px solid #365779;border-radius:12px;background:#071321}
+.masar-verification-input-wrap span{color:#71d9e8;font-weight:800}
+.masar-verification-input-wrap input{width:100%;min-width:0;padding:14px 0;border:0;outline:0;background:transparent;color:#fff;font:600 14px Cairo,sans-serif}
+.masar-verification-actions{display:flex;gap:10px;margin-top:16px}
+.masar-verification-actions button{flex:1;padding:13px;border:1px solid #3979ed;border-radius:11px;background:linear-gradient(110deg,#3979ed,#168eae);color:#fff;font:800 13px Cairo,sans-serif;cursor:pointer}
+.masar-verification-actions button:last-child{border-color:#53677f;background:#17283d}
+.masar-verification-actions button:disabled{opacity:.55;cursor:wait}
+.masar-verification-message{margin:14px 0 0;padding:10px 12px;border-radius:9px;background:#142d43;color:#bdefff;font-size:13px}
+.masar-verification-card>small{display:block;margin-top:15px;color:#91a9c5}
+@media(max-width:520px){.masar-verification-card{padding:19px}.masar-verification-actions{flex-direction:column}}
+</style>
+
 </head>
 
 <body>
@@ -306,6 +322,7 @@
         <a href="#pricing" data-i18n="navPricing">الأسعار</a>
         <a href="#order" data-i18n="navOrder">اطلب الآن</a>
         <a href="#contact" data-i18n="navContact">تواصل معنا</a>
+        <a href="#masarVerificationSection" id="masarVerificationNav" hidden>التوثيقات</a>
       </div>
 
       <div class="nav-actions">
@@ -1062,7 +1079,7 @@
 <div><small>اسم المستخدم</small><strong id="masarModalUserValue">—</strong></div>
 <div><small>تاريخ الانضمام</small><strong id="masarModalJoined">—</strong></div>
 </div>
-<div id="masarVerificationAdmin" hidden style="margin-top:16px"><button id="masarOpenVerificationCenter" type="button" class="masar-open-verification">✦ إدارة التوثيقات</button></div><div class="masar-profile-buttons"><a href="auth.html?edit=1">تعديل الملف الشخصي</a><button id="masarModalSignOut" type="button">تسجيل الخروج</button></div>
+<div class="masar-profile-buttons"><a href="auth.html?edit=1">تعديل الملف الشخصي</a><button id="masarModalSignOut" type="button">تسجيل الخروج</button></div>
 </div></section></div>
 <style>
 .masar-profile-overlay{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:20px;background:#02070fc7;backdrop-filter:blur(11px);-webkit-backdrop-filter:blur(11px)}
@@ -1083,9 +1100,28 @@ body.masar-modal-open{overflow:hidden}
 @media(max-width:520px){.masar-profile-overlay{padding:12px}.masar-profile-modal{border-radius:17px;max-height:90vh}.masar-profile-cover{height:140px}.masar-profile-content{padding:0 17px 20px}.masar-profile-photo{width:88px;height:88px}.masar-profile-data{grid-template-columns:1fr}.masar-profile-buttons{flex-direction:column}}
  .masar-verified-badge{display:inline-grid;place-items:center;flex:0 0 21px;width:21px;height:21px;margin-inline-start:6px;box-sizing:border-box;clip-path:polygon(50% 0%,62% 8%,77% 4%,84% 18%,97% 27%,93% 42%,100% 50%,93% 58%,97% 73%,84% 82%,77% 96%,62% 92%,50% 100%,38% 92%,23% 96%,16% 82%,3% 73%,7% 58%,0% 50%,7% 42%,3% 27%,16% 18%,23% 4%,38% 8%);background:#1877f2;color:#fff;font:900 14px/1 Arial,sans-serif;vertical-align:middle;text-align:center;filter:drop-shadow(0 1px 2px #0006)}.masar-verified-badge[hidden]{display:none!important}.masar-profile-title h2{display:flex;align-items:center;gap:2px}
 </style>
-<div class="masar-verification-overlay" id="masarVerificationOverlay" hidden><section class="masar-verification-panel" role="dialog" aria-modal="true" aria-labelledby="masarVerificationTitle"><button type="button" class="masar-verification-close" id="masarVerificationClose" aria-label="إغلاق">×</button><div class="masar-verification-icon">✓</div><span class="masar-verification-kicker">MASAR TECH • ADMIN</span><h2 id="masarVerificationTitle">مركز التوثيقات</h2><p>إدارة شارات التوثيق للحسابات على MASAR TECH.</p><label for="masarVerificationUsername">اسم المستخدم</label><div class="masar-verification-input-wrap"><span>@</span><input id="masarVerificationUsername" type="text" autocomplete="off" placeholder="اكتب اسم المستخدم"></div><div class="masar-verification-actions"><button id="masarVerifyButton" type="button">✓ توثيق الحساب</button><button id="masarUnverifyButton" type="button">إزالة التوثيق</button></div><p id="masarVerifyMessage" class="masar-verification-message" role="status" hidden></p><small>هذه الأدوات متاحة لحساب الإدارة فقط.</small></section></div>\n<div id="masarLoginNotice" role="status" hidden></div>
+<section class="section features-section" id="masarVerificationSection" hidden>
+  <div class="container">
+    <div class="section-heading centered">
+      <div class="section-kicker"><span>ADMIN</span><i></i><span>إدارة الموقع</span></div>
+      <h2>مركز <span class="gradient-text">التوثيقات.</span></h2>
+      <p>إدارة شارات التوثيق لحسابات MASAR TECH.</p>
+    </div>
+    <div class="masar-verification-card">
+      <label for="masarVerificationUsername">اسم المستخدم</label>
+      <div class="masar-verification-input-wrap"><span>@</span><input id="masarVerificationUsername" type="text" autocomplete="off" placeholder="اكتب اسم المستخدم"></div>
+      <div class="masar-verification-actions">
+        <button id="masarVerifyButton" type="button">✓ توثيق الحساب</button>
+        <button id="masarUnverifyButton" type="button">إزالة التوثيق</button>
+      </div>
+      <p id="masarVerifyMessage" class="masar-verification-message" role="status" hidden></p>
+      <small>القسم ده ظاهر لحساب الإدارة فقط.</small>
+    </div>
+  </div>
+</section>
+<div id="masarLoginNotice" role="status" hidden></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="home-auth.js?v=20261227-verification-center-2"></script>
+  <script src="home-auth.js?v=20261227-verification-section-3"></script>
 
 </body>
 </html>
