@@ -15,6 +15,15 @@
     sessionStorage.removeItem("masarLoginNotice");
     setTimeout(() => { notice.hidden = true; }, 3500);
   }
+  async function refreshVerification(user) {
+    const badge = $("masarVerifiedBadge");
+    const admin = $("masarVerificationAdmin");
+    if (admin) admin.hidden = user?.id !== "63672571-3cdd-4221-8c2b-5912f152db57";
+    if (badge) badge.hidden = true;
+    if (!user) return;
+    const { data, error } = await client.from("verified_accounts").select("user_id").eq("user_id", user.id).maybeSingle();
+    if (!error && badge) badge.hidden = !data;
+  }
   function render(user) {
     if (!user) {
       if (menu) { menu.hidden = true; menu.style.setProperty("display", "none", "important"); }
@@ -44,6 +53,7 @@
       cover.style.backgroundSize = "cover";
       cover.style.backgroundPosition = "center";
     }
+    refreshVerification(user);
     const photo = $("masarModalAvatar");
     if (m.avatar_url) photo.innerHTML = '<img alt="" src="' + m.avatar_url + '">';
     else photo.textContent = "MT";
@@ -61,6 +71,28 @@
     openProfile();
   });
   trigger?.addEventListener("click", openProfile);
+  $("masarVerifyButton")?.addEventListener("click", async () => {
+    const username = window.prompt("اكتب اسم المستخدم المراد توثيقه بدون @:");
+    if (username === null) return;
+    const clean = username.trim().replace(/^@/, "");
+    const message = $("masarVerifyMessage");
+    if (!clean) { message.textContent = "اكتب اسم المستخدم أولًا."; message.hidden = false; return; }
+    const button = $("masarVerifyButton");
+    button.disabled = true;
+    message.textContent = "جاري التحقق من الحساب...";
+    message.hidden = false;
+    try {
+      const { data, error } = await client.rpc("verify_masar_user", { p_username: clean });
+      if (error) throw error;
+      if (!data?.success) throw new Error("لم يتم توثيق الحساب.");
+      message.textContent = "تم توثيق الحساب بنجاح ✓";
+      if (data.user_id === window.masarCurrentUser?.id) refreshVerification(window.masarCurrentUser);
+    } catch (error) {
+      message.textContent = error.message || "تعذر توثيق الحساب.";
+    } finally {
+      button.disabled = false;
+    }
+  });
   const closeProfile = () => { overlay.hidden = true; document.body.classList.remove("masar-modal-open"); };
   $("masarProfileClose")?.addEventListener("click", closeProfile);
   overlay?.addEventListener("click", e => { if (e.target === overlay) closeProfile(); });
