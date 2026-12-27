@@ -100,6 +100,32 @@
       button.disabled = false;
     }
   });
+  $("masarUnverifyButton")?.addEventListener("click", async () => {
+    const username = window.prompt("اكتب اسم المستخدم المراد إزالة التوثيق منه بدون @:");
+    if (username === null) return;
+    const clean = username.trim().replace(/^@/, "");
+    const message = $("masarVerifyMessage");
+    if (!clean) { message.textContent = "اكتب اسم المستخدم أولًا."; message.hidden = false; return; }
+    const button = $("masarUnverifyButton");
+    button.disabled = true;
+    message.textContent = "جاري إزالة التوثيق...";
+    message.hidden = false;
+    try {
+      const { data, error } = await client.rpc("remove_masar_verification", { p_username: clean });
+      if (error) throw error;
+      if (!data?.success) throw new Error(data?.message || "تعذر إزالة التوثيق.");
+      message.textContent = "تمت إزالة التوثيق بنجاح.";
+      if (data.user_id === window.masarCurrentUser?.id) {
+        window.masarJustVerifiedUserId = null;
+        const badge = $("masarVerifiedBadge");
+        if (badge) badge.hidden = true;
+      }
+    } catch (error) {
+      message.textContent = error.message || "تعذر إزالة التوثيق.";
+    } finally {
+      button.disabled = false;
+    }
+  });
   const closeProfile = () => { overlay.hidden = true; document.body.classList.remove("masar-modal-open"); };
   $("masarProfileClose")?.addEventListener("click", closeProfile);
   overlay?.addEventListener("click", e => { if (e.target === overlay) closeProfile(); });
