@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d18"><title>الملف الشخصي | MASAR TECH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261227-social-profile">
+<style>
+.profile-page{min-height:100vh;background:radial-gradient(ellipse at 15% 0,#163253 0,transparent 40%),#080d18;color:#edf4ff;font-family:Cairo,sans-serif;padding:35px 16px 70px}
+.profile-wrap{width:min(100%,900px);margin:auto}
+.profile-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;gap:12px}
+.profile-top a{color:#8de4ef;text-decoration:none;font-size:13px;font-weight:700}
+.social-card{overflow:hidden;border:1px solid #28496d;border-radius:20px;background:#101c2e;box-shadow:0 24px 70px #0005}
+.cover{height:245px;position:relative;overflow:hidden;background:linear-gradient(125deg,#10294a,#17618a 48%,#10213b)}
+.cover:before,.cover:after{content:"";position:absolute;border:1px solid #8deaff35;border-radius:50%;width:390px;height:390px;right:8%;top:-250px;box-shadow:0 0 0 35px #8deaff08,0 0 0 75px #8deaff06}
+.cover:after{width:250px;height:250px;right:auto;left:8%;top:80px}
+.cover-label{position:absolute;bottom:22px;right:28px;color:#ffffffa8;font:800 12px Inter,sans-serif;letter-spacing:4px}
+.profile-main{padding:0 34px 32px}
+.profile-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-top:-68px;position:relative}
+.profile-identity{display:flex;align-items:end;gap:18px}
+.profile-avatar{width:138px;height:138px;border:5px solid #101c2e;border-radius:50%;background:#1d456b;display:grid;place-items:center;overflow:hidden;color:#a4f4ff;font-size:36px;font-weight:900;box-shadow:0 8px 25px #0006}
+.profile-avatar img{width:100%;height:100%;object-fit:cover}
+.profile-name{padding-bottom:8px}.profile-name h1{font-size:27px;margin:0 0 2px}.profile-name p{color:#80dce8;margin:0;font-size:13px;direction:ltr;text-align:right}
+.profile-actions{display:flex;gap:9px;padding-bottom:10px}.profile-actions a{padding:9px 15px;border-radius:10px;text-decoration:none;font-size:12px;font-weight:800}
+.edit-link{background:linear-gradient(100deg,#3979ed,#25a9c0);color:#fff}.home-link{border:1px solid #345475;color:#c9ddf5}
+.profile-bio{margin:24px 0 0;padding:18px 0;border-top:1px solid #29415d;border-bottom:1px solid #29415d;color:#c4d2e4;line-height:2;font-size:13px;white-space:pre-wrap}
+.profile-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.info-item{padding:15px;border:1px solid #263e5b;border-radius:12px;background:#0c1727}.info-item small{display:block;color:#7e9ab9;font-size:10px}.info-item strong{display:block;margin-top:5px;font-size:13px;overflow-wrap:anywhere}
+.profile-status{text-align:center;color:#8298b5;font-size:10px;padding:22px}
+@media(max-width:650px){.cover{height:180px}.profile-main{padding:0 18px 24px}.profile-head{display:block;margin-top:-58px}.profile-identity{align-items:center;gap:12px}.profile-avatar{width:108px;height:108px}.profile-name h1{font-size:21px}.profile-actions{padding:18px 0 0}.profile-actions a{flex:1;text-align:center}.profile-info{grid-template-columns:1fr}.profile-top{font-size:12px}}
+</style></head>
+<body class="profile-page">
+<main class="profile-wrap">
+<div class="profile-top"><a href="index.html">← العودة إلى MASAR TECH</a><a href="#" id="profileSignOut">تسجيل الخروج</a></div>
+<section class="social-card">
+<div class="cover"><span class="cover-label">MASAR TECH MEMBER</span></div>
+<div class="profile-main">
+<div class="profile-head">
+<div class="profile-identity">
+<div class="profile-avatar" id="profileAvatar">MT</div>
+<div class="profile-name"><h1 id="profileName">جاري تحميل الملف...</h1><p id="profileUsername"></p></div>
+</div>
+<div class="profile-actions"><a class="edit-link" href="auth.html?edit=1">تعديل الملف الشخصي</a><a class="home-link" href="index.html">الرئيسية</a></div>
+</div>
+<p class="profile-bio" id="profileBio">مرحبًا بك في ملفك الشخصي على MASAR TECH.</p>
+<div class="profile-info">
+<div class="info-item"><small>البريد الإلكتروني</small><strong id="profileEmail">—</strong></div>
+<div class="info-item"><small>اسم المستخدم</small><strong id="profileUserValue">—</strong></div>
+<div class="info-item"><small>نوع الحساب</small><strong>MASAR TECH MEMBER</strong></div>
+<div class="info-item"><small>تاريخ الانضمام</small><strong id="profileJoined">—</strong></div>
+</div>
+</div></section>
+<p class="profile-status">© MASAR TECH</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="profile.js?v=20261227-social-profile"></script>
+</body></html>
