@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="auth.css?v=20261227-account">
-</head>
+<style>.cover-picker{margin:18px 0;text-align:center}.cover-preview{height:145px;border:1px solid #29496c;border-radius:14px;background:linear-gradient(120deg,#10264a,#145477,#101d36);background-position:center;background-size:cover;display:grid;place-items:center;overflow:hidden;color:#d5f8ff;font-weight:800}.cover-picker .avatar-upload{display:inline-block;margin:10px auto 5px}.cover-picker small{display:block;color:#8da5c2;font-size:11px}</style></head>
 <body class="auth-page">
   <main class="auth-shell">
     <a class="auth-brand" href="index.html"><span class="brand-mark">M<span>T</span></span><span>MASAR <b>TECH</b></span></a>
@@ -60,6 +60,7 @@
             </label>
             <small>PNG أو JPG أو WEBP — بحد أقصى 2MB</small>
           </div>
+          <div class="cover-picker"><div class="cover-preview" id="coverPreview"><span>معاينة البانر</span></div><label class="avatar-upload">اختيار صورة البانر<input id="coverFile" type="file" accept="image/png,image/jpeg,image/webp"></label><small>بانر عريض أعلى الملف الشخصي — PNG أو JPG أو WEBP، بحد أقصى 2MB</small></div>
           <label>اسم المستخدم
             <input id="username" type="text" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" placeholder="مثال: sadio_tech" autocomplete="username">
           </label>
