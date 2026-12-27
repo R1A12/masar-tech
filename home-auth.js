@@ -17,7 +17,7 @@
   }
   function render(user) {
     if (!user) {
-      if (menu) menu.hidden = true;
+      if (menu) { menu.hidden = true; menu.style.setProperty("display", "none", "important"); }
       if (login) { login.hidden = false; login.textContent = "تسجيل الدخول"; login.href = "auth.html"; }
       window.masarCurrentUser = null;
       return;
