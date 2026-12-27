@@ -175,7 +175,7 @@
       if (!skip && selectedAvatar) {
         const ext = selectedAvatar.type === "image/png" ? "png" : selectedAvatar.type === "image/webp" ? "webp" : "jpg";
         const path = currentUser.id + "/avatar-" + Date.now() + "." + ext;
-        const { error: uploadError } = await supabase.storage.from(BUCKET).upload(path, selectedAvatar, { upsert: true, contentType: selectedAvatar.type });
+        const { error: uploadError } = await supabase.storage.from(BUCKET).upload(path, selectedAvatar, { upsert: false, contentType: selectedAvatar.type });
         if (uploadError) throw uploadError;
         const { data } = supabase.storage.from(BUCKET).getPublicUrl(path);
         avatarUrl = data.publicUrl;
@@ -183,7 +183,7 @@
       if (!skip && selectedCover) {
         const ext = selectedCover.type === "image/png" ? "png" : selectedCover.type === "image/webp" ? "webp" : "jpg";
         const path = currentUser.id + "/banner-" + Date.now() + "." + ext;
-        const { error: uploadError } = await supabase.storage.from(BUCKET).upload(path, selectedCover, { upsert: true, contentType: selectedCover.type });
+        const { error: uploadError } = await supabase.storage.from(BUCKET).upload(path, selectedCover, { upsert: false, contentType: selectedCover.type });
         if (uploadError) throw uploadError;
         const { data } = supabase.storage.from(BUCKET).getPublicUrl(path);
         bannerUrl = data.publicUrl;
