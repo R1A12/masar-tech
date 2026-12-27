@@ -241,14 +241,14 @@
 
 
   <style id="masar-ambient-motion">
-    .masar-ambient-motion{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden;opacity:.55;--mx:0px;--my:0px}
-    .masar-ambient-motion::before,.masar-ambient-motion::after{content:"";position:absolute;width: min(38vw,430px);height:min(38vw,430px);border-radius:50%;filter:blur(75px);will-change:transform}
-    .masar-ambient-motion::before{top:8%;left:-12%;background:radial-gradient(circle,#287bdb38 0,transparent 68%);animation:masarDriftOne 24s ease-in-out infinite alternate;transform:translate(var(--mx),var(--my))}
-    .masar-ambient-motion::after{right:-13%;bottom:5%;background:radial-gradient(circle,#36d5e638 0,transparent 68%);animation:masarDriftTwo 29s ease-in-out infinite alternate;transform:translate(calc(var(--mx)*-.65),calc(var(--my)*-.65))}
-    @keyframes masarDriftOne{0%{translate:0 0}100%{translate:55px 65px}}
-    @keyframes masarDriftTwo{0%{translate:0 0}100%{translate:-65px -45px}}
-    @media(max-width:700px){.masar-ambient-motion{opacity:.32}.masar-ambient-motion::before,.masar-ambient-motion::after{filter:blur(55px)}}
-    @media(prefers-reduced-motion:reduce){.masar-ambient-motion::before,.masar-ambient-motion::after{animation:none}}
+    #masarAmbientMotion{position:fixed;inset:0;z-index:900;pointer-events:none;overflow:hidden;opacity:.8;mix-blend-mode:screen;--mx:0px;--my:0px}
+    #masarAmbientMotion::before,#masarAmbientMotion::after{content:"";position:absolute;display:block;width:320px;height:320px;border-radius:50%;filter:blur(65px);will-change:transform;transition:transform 1.4s ease-out}
+    #masarAmbientMotion::before{top:12%;left:4%;background:radial-gradient(circle,rgba(55,139,255,.23) 0%,rgba(55,139,255,.08) 38%,transparent 72%);animation:masarFloatA 18s ease-in-out infinite alternate;transform:translate(var(--mx),var(--my))}
+    #masarAmbientMotion::after{right:3%;bottom:8%;background:radial-gradient(circle,rgba(52,218,232,.2) 0%,rgba(52,218,232,.07) 40%,transparent 72%);animation:masarFloatB 22s ease-in-out infinite alternate;transform:translate(calc(var(--mx)*-.7),calc(var(--my)*-.7))}
+    @keyframes masarFloatA{from{margin-top:-12px}to{margin-top:48px}}
+    @keyframes masarFloatB{from{margin-bottom:-8px}to{margin-bottom:42px}}
+    @media(max-width:700px){#masarAmbientMotion{opacity:.65}#masarAmbientMotion::before,#masarAmbientMotion::after{width:230px;height:230px;filter:blur(52px)}}
+    @media(prefers-reduced-motion:reduce){#masarAmbientMotion::before,#masarAmbientMotion::after{animation:none;transition:none}}
   </style>
 \n  <style id="masar-loader-styles">
     #masarLoader{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,#10294a 0,#080d18 48%,#050912 100%);opacity:1;visibility:visible;transition:opacity .9s cubic-bezier(.22,1,.36,1),visibility .9s ease}
