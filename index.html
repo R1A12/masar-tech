@@ -250,7 +250,8 @@
     .masar-loader-tagline{margin-top:11px;color:#c4dcff;font:700 11px Inter,sans-serif;letter-spacing:2.2px;text-shadow:0 0 12px #4e8cffaa}
     .masar-loader-track{width:150px;height:3px;margin:30px auto 0;border-radius:9px;background:#1a2b43;overflow:hidden}
     .masar-loader-track span{display:block;width:38%;height:100%;border-radius:9px;background:linear-gradient(90deg,#4e8cff,#48d6e8);animation:masarLoaderProgress 1.25s ease-in-out infinite}
-    .masar-loader-caption{margin-top:15px;color:#ffffff;font:700 15px Cairo,sans-serif;text-shadow:0 0 8px #ffffff88,0 0 18px #48d6e8aa}
+    .masar-loader-caption{margin-top:20px;color:#ffffff;font:800 21px Cairo,sans-serif;text-shadow:0 0 9px #ffffffaa,0 0 22px #48d6e8cc;letter-spacing:.3px}
+    .masar-loader-welcome{margin-top:9px;color:#a9dfff;font:600 14px Cairo,sans-serif;text-shadow:0 0 12px #4e8cffaa}
     @keyframes masarLoaderProgress{0%{transform:translateX(-120%)}100%{transform:translateX(390%)}}
     @keyframes masarLoaderEnter{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
     @media(prefers-reduced-motion:reduce){.masar-loader-inner{animation:none}.masar-loader-track span{animation:none;width:100%}#masarLoader{transition:none}}
@@ -265,7 +266,8 @@
       <div class="masar-loader-name">MASAR <b>TECH</b></div>
       <div class="masar-loader-tagline">WEB DESIGN • SYSTEMS • SOFTWARE</div>
       <div class="masar-loader-track"><span></span></div>
-      <div class="masar-loader-caption">جاري تجهيز تجربتك...</div>
+      <div class="masar-loader-caption">MASAR TECH ترحب بكم</div>
+      <div class="masar-loader-welcome">نصنع أفكارك الرقمية ونحوّلها إلى واقع</div>
     </div>
   </div>
   <div class="scroll-progress" id="scrollProgress"></div>
@@ -956,11 +958,11 @@
         window.setTimeout(() => loader.remove(), 650);
       };
       if (document.readyState === "complete") {
-        window.setTimeout(hideLoader, 1500);
+        window.setTimeout(hideLoader, 3500);
       } else {
-        window.addEventListener("load", () => window.setTimeout(hideLoader, 350), { once: true });
+        window.addEventListener("load", () => window.setTimeout(hideLoader, 3500), { once: true });
       }
-      window.setTimeout(hideLoader, 9000);
+      window.setTimeout(hideLoader, 15000);
     })();
   </script>
 
