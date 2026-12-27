@@ -64,7 +64,7 @@
   async function routeUser(user) {
     if (!user) { show("authFormView"); return; }
     currentUser = user;
-    if (needsProfile(user)) {
+    if (new URLSearchParams(location.search).get("edit") === "1" || needsProfile(user)) {
       profileEditing = false;
       fillProfile(user);
       show("profileView");
