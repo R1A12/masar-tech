@@ -74,62 +74,51 @@
     openProfile();
   });
   trigger?.addEventListener("click", openProfile);
+    const verificationOverlay = $("masarVerificationOverlay");
+  $("masarOpenVerificationCenter")?.addEventListener("click", () => {
+    if (window.masarCurrentUser) verificationOverlay.hidden = false;
+  });
+  const closeVerificationCenter = () => { verificationOverlay.hidden = true; };
+  $("masarVerificationClose")?.addEventListener("click", closeVerificationCenter);
+  verificationOverlay?.addEventListener("click", e => { if (e.target === verificationOverlay) closeVerificationCenter(); });
   $("masarVerifyButton")?.addEventListener("click", async () => {
-    const username = window.prompt("اكتب اسم المستخدم المراد توثيقه بدون @:");
-    if (username === null) return;
-    const clean = username.trim().replace(/^@/, "");
-    const message = $("masarVerifyMessage");
-    if (!clean) { message.textContent = "اكتب اسم المستخدم أولًا."; message.hidden = false; return; }
-    const button = $("masarVerifyButton");
-    button.disabled = true;
-    message.textContent = "جاري التحقق من الحساب...";
-    message.hidden = false;
+    const clean = $("masarVerificationUsername").value.trim().replace(/^@/, "");
+    const message = $("masarVerifyMessage"), button = $("masarVerifyButton");
+    if (!clean) { message.textContent = "اكتب اسم المستخدم الأول."; message.hidden = false; $("masarVerificationUsername").focus(); return; }
+    button.disabled = true; message.textContent = "جاري توثيق الحساب..."; message.hidden = false;
     try {
       const { data, error } = await client.rpc("verify_masar_user", { p_username: clean });
       if (error) throw error;
       if (!data?.success) throw new Error("لم يتم توثيق الحساب.");
-      message.textContent = "تم توثيق الحساب بنجاح ✓";
+      message.textContent = "تم توثيق @" + clean + " بنجاح ✓";
       if (data.user_id === window.masarCurrentUser?.id) {
         window.masarJustVerifiedUserId = data.user_id;
-        const badge = $("masarVerifiedBadge");
-        if (badge) badge.hidden = false;
+        const badge = $("masarVerifiedBadge"); if (badge) badge.hidden = false;
       }
-    } catch (error) {
-      message.textContent = error.message || "تعذر توثيق الحساب.";
-    } finally {
-      button.disabled = false;
-    }
+    } catch (error) { message.textContent = error.message || "تعذر توثيق الحساب."; }
+    finally { button.disabled = false; }
   });
   $("masarUnverifyButton")?.addEventListener("click", async () => {
-    const username = window.prompt("اكتب اسم المستخدم المراد إزالة التوثيق منه بدون @:");
-    if (username === null) return;
-    const clean = username.trim().replace(/^@/, "");
-    const message = $("masarVerifyMessage");
-    if (!clean) { message.textContent = "اكتب اسم المستخدم أولًا."; message.hidden = false; return; }
-    const button = $("masarUnverifyButton");
-    button.disabled = true;
-    message.textContent = "جاري إزالة التوثيق...";
-    message.hidden = false;
+    const clean = $("masarVerificationUsername").value.trim().replace(/^@/, "");
+    const message = $("masarVerifyMessage"), button = $("masarUnverifyButton");
+    if (!clean) { message.textContent = "اكتب اسم المستخدم الأول."; message.hidden = false; $("masarVerificationUsername").focus(); return; }
+    button.disabled = true; message.textContent = "جاري إزالة التوثيق..."; message.hidden = false;
     try {
       const { data, error } = await client.rpc("remove_masar_verification", { p_username: clean });
       if (error) throw error;
       if (!data?.success) throw new Error(data?.message || "تعذر إزالة التوثيق.");
-      message.textContent = "تمت إزالة التوثيق بنجاح.";
+      message.textContent = "تمت إزالة توثيق @" + clean + " بنجاح.";
       if (data.user_id === window.masarCurrentUser?.id) {
         window.masarJustVerifiedUserId = null;
-        const badge = $("masarVerifiedBadge");
-        if (badge) badge.hidden = true;
+        const badge = $("masarVerifiedBadge"); if (badge) badge.hidden = true;
       }
-    } catch (error) {
-      message.textContent = error.message || "تعذر إزالة التوثيق.";
-    } finally {
-      button.disabled = false;
-    }
+    } catch (error) { message.textContent = error.message || "تعذر إزالة التوثيق."; }
+    finally { button.disabled = false; }
   });
-  const closeProfile = () => { overlay.hidden = true; document.body.classList.remove("masar-modal-open"); };
+    const closeProfile = () => { overlay.hidden = true; document.body.classList.remove("masar-modal-open"); };
   $("masarProfileClose")?.addEventListener("click", closeProfile);
   overlay?.addEventListener("click", e => { if (e.target === overlay) closeProfile(); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && overlay && !overlay.hidden) closeProfile(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && verificationOverlay && !verificationOverlay.hidden) closeVerificationCenter(); else if (e.key === "Escape" && overlay && !overlay.hidden) closeProfile(); });
   document.addEventListener("click", e => {
     if (menu && !menu.contains(e.target) && dropdown) dropdown.hidden = true;
   });
