@@ -18,7 +18,7 @@
   async function refreshVerification(user) {
     const badge = $("masarVerifiedBadge");
     const admin = $("masarVerificationAdmin");
-    if (admin) admin.hidden = user?.id !== "63672571-3cdd-4221-8c2b-5912f152db57";
+    if (admin) { const username = String(user?.user_metadata?.username || "").replace(/^@/, "").trim().toLowerCase(); admin.hidden = !(user && (user.id === "63672571-3cdd-4221-8c2b-5912f152db57" || username === "masartech")); }
     if (badge) badge.hidden = true;
     if (!user) return;
     const { data, error } = await client.from("verified_accounts").select("user_id").eq("user_id", user.id).maybeSingle();
