@@ -19,7 +19,7 @@
     const m = user.user_metadata || {};
     if (menu) menu.hidden = false;
     if (login) login.hidden = true;
-    $("masarNavName").textContent = m.display_name || m.full_name || "حسابي";
+    $("masarNavName").textContent = "حسابي";
     $("masarMenuName").textContent = m.display_name || m.full_name || "عضو MASAR TECH";
     $("masarMenuEmail").textContent = user.email || "";
     const avatar = $("masarNavAvatar");
