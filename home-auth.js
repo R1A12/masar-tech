@@ -17,8 +17,9 @@
   }
   async function refreshVerification(user) {
     const badge = $("masarVerifiedBadge");
-    const admin = $("masarVerificationAdmin");
-    if (admin) { const username = String(user?.user_metadata?.username || "").replace(/^@/, "").trim().toLowerCase(); admin.hidden = !(user && (user.id === "63672571-3cdd-4221-8c2b-5912f152db57" || username === "masartech")); }
+    const admin = $("masarVerificationNav");
+    const section = $("masarVerificationSection");
+    if (admin || section) { const username = String(user?.user_metadata?.username || "").replace(/^@/, "").trim().toLowerCase(); const allowed = !!(user && (user.id === "63672571-3cdd-4221-8c2b-5912f152db57" || username === "masartech")); if (admin) admin.hidden = !allowed; if (section) section.hidden = !allowed; }
     if (badge && window.masarJustVerifiedUserId === user?.id) {
       badge.hidden = false;
       return;
@@ -74,13 +75,7 @@
     openProfile();
   });
   trigger?.addEventListener("click", openProfile);
-    const verificationOverlay = $("masarVerificationOverlay");
-  $("masarOpenVerificationCenter")?.addEventListener("click", () => {
-    if (window.masarCurrentUser) verificationOverlay.hidden = false;
-  });
-  const closeVerificationCenter = () => { verificationOverlay.hidden = true; };
-  $("masarVerificationClose")?.addEventListener("click", closeVerificationCenter);
-  verificationOverlay?.addEventListener("click", e => { if (e.target === verificationOverlay) closeVerificationCenter(); });
+  const verificationSection = $("masarVerificationSection");
   $("masarVerifyButton")?.addEventListener("click", async () => {
     const clean = $("masarVerificationUsername").value.trim().replace(/^@/, "");
     const message = $("masarVerifyMessage"), button = $("masarVerifyButton");
@@ -118,7 +113,7 @@
     const closeProfile = () => { overlay.hidden = true; document.body.classList.remove("masar-modal-open"); };
   $("masarProfileClose")?.addEventListener("click", closeProfile);
   overlay?.addEventListener("click", e => { if (e.target === overlay) closeProfile(); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && verificationOverlay && !verificationOverlay.hidden) closeVerificationCenter(); else if (e.key === "Escape" && overlay && !overlay.hidden) closeProfile(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && overlay && !overlay.hidden) closeProfile(); });
   document.addEventListener("click", e => {
     if (menu && !menu.contains(e.target) && dropdown) dropdown.hidden = true;
   });
