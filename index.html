@@ -240,7 +240,7 @@
     <link rel="shortcut icon" href="favicon.svg?v=2">
 
   <style id="masar-loader-styles">
-    #masarLoader{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,#10294a 0,#080d18 48%,#050912 100%);opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
+    #masarLoader{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,#10294a 0,#080d18 48%,#050912 100%);opacity:1;visibility:visible;transition:opacity .9s cubic-bezier(.22,1,.36,1),visibility .9s ease}
     #masarLoader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
     .masar-loader-inner{text-align:center;padding:24px;animation:masarLoaderEnter .8s ease both}
     .masar-loader-mark{width:76px;height:76px;margin:0 auto 22px;border:1px solid #62b9ff66;border-radius:23px;display:grid;place-items:center;background:linear-gradient(145deg,#1d4c83,#102744);box-shadow:0 0 55px #347fe944,inset 0 1px #ffffff22;font:900 25px Inter,sans-serif;color:#fff;letter-spacing:-2px}
@@ -956,11 +956,11 @@
         window.setTimeout(() => loader.remove(), 650);
       };
       if (document.readyState === "complete") {
-        window.setTimeout(hideLoader, 350);
+        window.setTimeout(hideLoader, 1500);
       } else {
         window.addEventListener("load", () => window.setTimeout(hideLoader, 350), { once: true });
       }
-      window.setTimeout(hideLoader, 6000);
+      window.setTimeout(hideLoader, 9000);
     })();
   </script>
 
