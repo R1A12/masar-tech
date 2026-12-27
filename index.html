@@ -1055,14 +1055,14 @@
 <button class="masar-profile-close" id="masarProfileClose" type="button">×</button>
 <div class="masar-profile-cover"><span>MASAR TECH</span></div>
 <div class="masar-profile-content">
-<div class="masar-profile-top"><div class="masar-profile-photo" id="masarModalAvatar">MT</div><div class="masar-profile-title"><h2 id="masarModalName">حسابي</h2><span id="masarModalUsername"></span></div></div>
+<div class="masar-profile-top"><div class="masar-profile-photo" id="masarModalAvatar">MT</div><div class="masar-profile-title"><h2 id="masarModalName">حسابي <span id="masarVerifiedBadge" class="masar-verified-badge" hidden title="حساب موثّق" aria-label="حساب موثّق">✓</span></h2><span id="masarModalUsername"></span></div></div>
 <p class="masar-profile-bio" id="masarModalBio">مرحبًا بك في ملفك الشخصي.</p>
 <div class="masar-profile-data">
 <div><small>البريد الإلكتروني</small><strong id="masarModalEmail">—</strong></div>
 <div><small>اسم المستخدم</small><strong id="masarModalUserValue">—</strong></div>
 <div><small>تاريخ الانضمام</small><strong id="masarModalJoined">—</strong></div>
 </div>
-<div class="masar-profile-buttons"><a href="auth.html?edit=1">تعديل الملف الشخصي</a><button id="masarModalSignOut" type="button">تسجيل الخروج</button></div>
+<div id="masarVerificationAdmin" hidden style="margin-top:16px"><button id="masarVerifyButton" type="button" style="width:100%;padding:11px;border:1px solid #347be8;border-radius:10px;background:#153b70;color:#fff;font:700 13px Cairo;cursor:pointer">✓ توثيق حساب</button></div><p id="masarVerifyMessage" role="status" hidden style="margin:10px 0;color:#75d5e3;font:700 12px Cairo"></p><div class="masar-profile-buttons"><a href="auth.html?edit=1">تعديل الملف الشخصي</a><button id="masarModalSignOut" type="button">تسجيل الخروج</button></div>
 </div></section></div>
 <style>
 .masar-profile-overlay{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:20px;background:#02070fc7;backdrop-filter:blur(11px);-webkit-backdrop-filter:blur(11px)}
@@ -1081,6 +1081,7 @@
 .masar-profile-buttons a{background:linear-gradient(110deg,#3979ed,#22a9c4);color:#fff}.masar-profile-buttons button{border:1px solid #365779;background:#14243a;color:#dceaff}
 body.masar-modal-open{overflow:hidden}
 @media(max-width:520px){.masar-profile-overlay{padding:12px}.masar-profile-modal{border-radius:17px;max-height:90vh}.masar-profile-cover{height:140px}.masar-profile-content{padding:0 17px 20px}.masar-profile-photo{width:88px;height:88px}.masar-profile-data{grid-template-columns:1fr}.masar-profile-buttons{flex-direction:column}}
+ .masar-verified-badge{display:inline-grid;place-items:center;width:19px;height:19px;margin-inline-start:5px;border-radius:50%;background:#1877f2;color:#fff;font:900 13px Arial;vertical-align:middle;box-shadow:0 0 0 2px #0e1a2b}
 </style>
 <div id="masarLoginNotice" role="status" hidden></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
