@@ -4,48 +4,93 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080d18">
-  <title>دخول وحساب جديد | MASAR TECH</title>
+  <title>حسابك | MASAR TECH</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="auth.css">
+  <link rel="stylesheet" href="auth.css?v=20261227-account">
 </head>
 <body class="auth-page">
   <main class="auth-shell">
     <a class="auth-brand" href="index.html"><span class="brand-mark">M<span>T</span></span><span>MASAR <b>TECH</b></span></a>
     <section class="auth-card">
       <a class="auth-back" href="index.html">→ العودة للموقع</a>
+
       <div id="authFormView">
         <div class="auth-kicker">MASAR TECH ACCOUNT</div>
-        <h1 id="authTitle">دخول إلى حسابك</h1>
-        <p class="auth-subtitle" id="authSubtitle">اكتب بريدك الإلكتروني وهنبعتلك كود تحقق.</p>
+        <h1 id="authTitle">تسجيل الدخول</h1>
+        <p class="auth-subtitle" id="authSubtitle">سجّل دخولك لحسابك في MASAR TECH.</p>
         <div class="auth-tabs">
           <button type="button" class="auth-tab active" id="loginTab">تسجيل الدخول</button>
           <button type="button" class="auth-tab" id="signupTab">إنشاء حساب</button>
         </div>
-        <form id="emailForm" class="auth-form">
-          <label id="nameWrap" hidden>الاسم بالكامل<input id="fullName" type="text" maxlength="80" autocomplete="name" placeholder="اسمك"></label>
-          <label>البريد الإلكتروني<input id="email" type="email" required autocomplete="email" placeholder="name@example.com"></label>
-          <button class="button button-primary auth-submit" id="sendCode" type="submit">إرسال كود التحقق</button>
+        <form id="authForm" class="auth-form">
+          <label id="nameWrap" hidden>الاسم بالكامل
+            <input id="fullName" type="text" maxlength="80" autocomplete="name" placeholder="اكتب اسمك">
+          </label>
+          <label>البريد الإلكتروني
+            <input id="email" type="email" required autocomplete="email" placeholder="name@example.com">
+          </label>
+          <label>كلمة المرور
+            <input id="password" type="password" required minlength="8" autocomplete="current-password" placeholder="8 أحرف على الأقل">
+          </label>
+          <label id="confirmWrap" hidden>تأكيد كلمة المرور
+            <input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" placeholder="اكتب كلمة المرور مرة تانية">
+          </label>
+          <button class="button button-primary auth-submit" id="authSubmit" type="submit">تسجيل الدخول</button>
         </form>
-        <form id="otpForm" class="auth-form">
-          <label>كود التحقق<input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{8}" minlength="8" maxlength="8" required placeholder="••••••"></label>
-          <button class="button button-primary auth-submit" type="submit">تأكيد الكود</button>
-          <button class="auth-resend" id="resendCode" type="button">إرسال كود جديد</button>
-        </form>
+        <div class="auth-divider"><span>أو</span></div>
+        <button class="google-button" id="googleSignIn" type="button">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.73 7.18l7.65 5.93c4.47-4.13 7.12-10.2 7.12-17.58z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.87l-7.65-5.93c-2.12 1.42-4.84 2.27-8.25 2.27-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          المتابعة باستخدام Google
+        </button>
         <p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
-        <p class="auth-privacy">لن نطلب منك كلمة مرور. لا تشارك كود التحقق مع أي شخص.</p>
+        <p class="auth-privacy">بيانات حسابك خاصة بيك. استخدم كلمة مرور قوية ومختلفة.</p>
       </div>
+
+      <div id="profileView" hidden>
+        <div class="auth-kicker">COMPLETE YOUR PROFILE</div>
+        <h1>ظبّط ملفك الشخصي</h1>
+        <p class="auth-subtitle">الخطوة دي اختيارية، وتقدر تكملها دلوقتي أو في أي وقت بعدين.</p>
+        <form id="profileForm" class="auth-form">
+          <div class="avatar-picker">
+            <div class="avatar-preview" id="avatarPreview"><span>+</span></div>
+            <label class="avatar-upload">اختيار صورة شخصية
+              <input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp">
+            </label>
+            <small>PNG أو JPG أو WEBP — بحد أقصى 2MB</small>
+          </div>
+          <label>اسم المستخدم
+            <input id="username" type="text" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" placeholder="مثال: sadio_tech" autocomplete="username">
+          </label>
+          <label>الاسم الظاهر
+            <input id="displayName" type="text" maxlength="80" placeholder="الاسم اللي هيظهر للناس">
+          </label>
+          <label>الوصف الشخصي
+            <textarea id="description" maxlength="240" rows="3" placeholder="اكتب نبذة بسيطة عنك..."></textarea>
+          </label>
+          <button class="button button-primary auth-submit" id="saveProfile" type="submit">حفظ ومتابعة</button>
+          <button class="auth-resend" id="skipProfile" type="button">هكمل بعدين</button>
+        </form>
+        <p class="auth-message" id="profileMessage" role="status" aria-live="polite"></p>
+      </div>
+
       <div id="accountView" hidden>
-        <div class="auth-kicker">YOUR ACCOUNT</div>
-        <h1>أهلًا بيك</h1>
-        <p class="auth-subtitle" id="accountEmail"></p>
-        <button class="button button-primary auth-submit" id="signOut" type="button">تسجيل الخروج</button>
+        <div class="auth-kicker">MASAR TECH MEMBER</div>
+        <div class="account-profile">
+          <div class="account-avatar" id="accountAvatar"><span>MT</span></div>
+          <h1 id="accountName">حسابك</h1>
+          <p class="auth-subtitle" id="accountUsername"></p>
+          <p class="auth-subtitle" id="accountEmail"></p>
+          <p class="account-description" id="accountDescription"></p>
+        </div>
+        <button class="button button-primary auth-submit" id="editProfile" type="button">تعديل الملف الشخصي</button>
+        <button class="auth-resend" id="signOut" type="button">تسجيل الخروج</button>
       </div>
     </section>
     <p class="auth-footer">© MASAR TECH</p>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="auth.js?v=20261225-4"></script>
+  <script src="auth.js?v=20261227-account"></script>
 </body>
 </html>
