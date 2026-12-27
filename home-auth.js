@@ -16,11 +16,16 @@
     setTimeout(() => { notice.hidden = true; }, 3500);
   }
   function render(user) {
-    if (!user) { if (menu) menu.hidden = true; if (login) login.hidden = false; return; }
+    if (!user) {
+      if (menu) menu.hidden = true;
+      if (login) { login.hidden = false; login.textContent = "تسجيل الدخول"; login.href = "auth.html"; }
+      window.masarCurrentUser = null;
+      return;
+    }
     const m = user.user_metadata || {};
     window.masarCurrentUser = user;
-    if (menu) menu.hidden = false;
-    if (login) login.hidden = true;
+    if (menu) menu.hidden = true;
+    if (login) { login.hidden = false; login.textContent = "حسابي"; login.href = "#masarProfile"; }
     $("masarNavName").textContent = "حسابي";
     $("masarMenuName").textContent = m.display_name || m.full_name || "عضو MASAR TECH";
     $("masarMenuEmail").textContent = user.email || "";
@@ -45,10 +50,17 @@
   }
   client.auth.getSession().then(({data}) => render(data.session?.user || null));
   client.auth.onAuthStateChange((_event, session) => render(session?.user || null));
-  trigger?.addEventListener("click", () => {
+  const openProfile = () => {
+    if (!window.masarCurrentUser || !overlay) return;
+    overlay.hidden = false;
+    document.body.classList.add("masar-modal-open");
+  };
+  login?.addEventListener("click", event => {
     if (!window.masarCurrentUser) return;
-    overlay.hidden = false; document.body.classList.add("masar-modal-open");
+    event.preventDefault();
+    openProfile();
   });
+  trigger?.addEventListener("click", openProfile);
   const closeProfile = () => { overlay.hidden = true; document.body.classList.remove("masar-modal-open"); };
   $("masarProfileClose")?.addEventListener("click", closeProfile);
   overlay?.addEventListener("click", e => { if (e.target === overlay) closeProfile(); });
