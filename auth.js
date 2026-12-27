@@ -157,6 +157,28 @@
     reader.readAsDataURL(file);
     message("profileMessage", "");
   });
+  async function uploadProfileImage(file, prefix) {
+    const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+    if (sessionError) throw sessionError;
+    const sessionUser = sessionData.session?.user;
+    if (!sessionUser) throw new Error("جلسة تسجيل الدخول غير موجودة. سجّل خروج وادخل تاني.");
+    if (sessionUser.id !== currentUser?.id) throw new Error("بيانات الحساب الحالية مش مطابقة لجلسة الدخول. حدّث الصفحة وسجّل دخولك تاني.");
+
+    const ext = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
+    const path = sessionUser.id + "/" + prefix + "-" + Date.now() + "." + ext;
+    const { data, error } = await supabase.storage.from(BUCKET).upload(path, file, {
+      upsert: false,
+      contentType: file.type,
+      cacheControl: "3600"
+    });
+    if (error) {
+      const details = [error.message, error.statusCode ? "HTTP " + error.statusCode : "", error.error ? String(error.error) : ""].filter(Boolean).join(" — ");
+      throw new Error("فشل رفع " + (prefix === "avatar" ? "الصورة الشخصية" : "البانر") + ": " + details);
+    }
+    const { data: publicData } = supabase.storage.from(BUCKET).getPublicUrl(data.path);
+    return publicData.publicUrl;
+  }
+
   async function saveProfile(skip = false) {
     if (!currentUser) return;
     const button = $("saveProfile");
@@ -165,6 +187,9 @@
       if (username && !/^[A-Za-z0-9_]{3,24}$/.test(username)) {
         return message("profileMessage", "اسم المستخدم من 3 إلى 24 حرف، إنجليزي أو أرقام أو _ فقط.", true);
       }
+      if (!selectedAvatar && !selectedCover && !username && !$("displayName").value.trim() && !$("description").value.trim()) {
+        return message("profileMessage", "اختار صورة أو اكتب بيانات الملف الشخصي الأول.", true);
+      }
     }
     button.disabled = true;
     message("profileMessage", "جاري حفظ بياناتك...");
@@ -172,22 +197,16 @@
       const old = profileFrom(currentUser);
       let avatarUrl = old.avatar_url || "";
       let bannerUrl = old.banner_url || "";
+
       if (!skip && selectedAvatar) {
-        const ext = selectedAvatar.type === "image/png" ? "png" : selectedAvatar.type === "image/webp" ? "webp" : "jpg";
-        const path = currentUser.id + "/avatar-" + Date.now() + "." + ext;
-        const { error: uploadError } = await supabase.storage.from(BUCKET).upload(path, selectedAvatar, { upsert: false, contentType: selectedAvatar.type });
-        if (uploadError) throw uploadError;
-        const { data } = supabase.storage.from(BUCKET).getPublicUrl(path);
-        avatarUrl = data.publicUrl;
+        message("profileMessage", "جاري رفع الصورة الشخصية...");
+        avatarUrl = await uploadProfileImage(selectedAvatar, "avatar");
       }
       if (!skip && selectedCover) {
-        const ext = selectedCover.type === "image/png" ? "png" : selectedCover.type === "image/webp" ? "webp" : "jpg";
-        const path = currentUser.id + "/banner-" + Date.now() + "." + ext;
-        const { error: uploadError } = await supabase.storage.from(BUCKET).upload(path, selectedCover, { upsert: false, contentType: selectedCover.type });
-        if (uploadError) throw uploadError;
-        const { data } = supabase.storage.from(BUCKET).getPublicUrl(path);
-        bannerUrl = data.publicUrl;
+        message("profileMessage", "جاري رفع البانر...");
+        bannerUrl = await uploadProfileImage(selectedCover, "banner");
       }
+
       const updates = skip ? { profile_completed: true } : {
         full_name: old.full_name || $("displayName").value.trim(),
         display_name: $("displayName").value.trim() || old.full_name || "",
@@ -197,9 +216,13 @@
         banner_url: bannerUrl,
         profile_completed: true
       };
+
+      message("profileMessage", "جاري حفظ بيانات الملف الشخصي...");
       const { data, error } = await supabase.auth.updateUser({ data: { ...old, ...updates } });
-      if (error) throw error;
+      if (error) throw new Error("تم رفع الصور أو جزء منها، لكن فشل حفظ بيانات الحساب: " + error.message);
       currentUser = data.user;
+      selectedAvatar = null;
+      selectedCover = null;
       if (skip) {
         sessionStorage.setItem("masarLoginNotice", "تم تسجيل الدخول بنجاح");
         window.location.replace("index.html?welcome=1");
@@ -207,6 +230,7 @@
       }
       showAccount(currentUser);
     } catch (error) {
+      console.error("MASAR profile save error:", error);
       message("profileMessage", error?.message || "تعذر حفظ الملف الشخصي.", true);
     } finally {
       button.disabled = false;
