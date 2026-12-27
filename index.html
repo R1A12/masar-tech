@@ -1062,7 +1062,7 @@
 <div><small>اسم المستخدم</small><strong id="masarModalUserValue">—</strong></div>
 <div><small>تاريخ الانضمام</small><strong id="masarModalJoined">—</strong></div>
 </div>
-<div id="masarVerificationAdmin" hidden style="margin-top:16px"><button id="masarVerifyButton" type="button" style="width:100%;padding:11px;border:1px solid #347be8;border-radius:10px;background:#153b70;color:#fff;font:700 13px Cairo;cursor:pointer">✓ توثيق حساب</button></div><p id="masarVerifyMessage" role="status" hidden style="margin:10px 0;color:#75d5e3;font:700 12px Cairo"></p><div class="masar-profile-buttons"><a href="auth.html?edit=1">تعديل الملف الشخصي</a><button id="masarModalSignOut" type="button">تسجيل الخروج</button></div>
+<div id="masarVerificationAdmin" hidden style="display:flex;gap:9px;margin-top:16px"><button id="masarVerifyButton" type="button" style="flex:1;padding:11px;border:1px solid #347be8;border-radius:10px;background:#153b70;color:#fff;font:700 13px Cairo;cursor:pointer">✓ توثيق حساب</button><button id="masarUnverifyButton" type="button" style="flex:1;padding:11px;border:1px solid #a94455;border-radius:10px;background:#49202b;color:#fff;font:700 13px Cairo;cursor:pointer">إزالة التوثيق</button></div><p id="masarVerifyMessage" role="status" hidden style="margin:10px 0;color:#75d5e3;font:700 12px Cairo"></p><div class="masar-profile-buttons"><a href="auth.html?edit=1">تعديل الملف الشخصي</a><button id="masarModalSignOut" type="button">تسجيل الخروج</button></div>
 </div></section></div>
 <style>
 .masar-profile-overlay{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:20px;background:#02070fc7;backdrop-filter:blur(11px);-webkit-backdrop-filter:blur(11px)}
@@ -1085,7 +1085,7 @@ body.masar-modal-open{overflow:hidden}
 </style>
 <div id="masarLoginNotice" role="status" hidden></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="home-auth.js?v=20261227-meta-badge-2"></script>
+  <script src="home-auth.js?v=20261227-unverify-1"></script>
 
 </body>
 </html>
