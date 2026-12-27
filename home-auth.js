@@ -8,6 +8,7 @@
   const menu = $("masarUserMenu"), login = $("masarLoginLink");
   const trigger = $("masarUserTrigger"), dropdown = $("masarUserDropdown");
   const notice = $("masarLoginNotice");
+  const overlay = $("masarProfileOverlay");
   const text = sessionStorage.getItem("masarLoginNotice");
   if (text && notice) {
     notice.textContent = text; notice.hidden = false;
@@ -17,6 +18,7 @@
   function render(user) {
     if (!user) { if (menu) menu.hidden = true; if (login) login.hidden = false; return; }
     const m = user.user_metadata || {};
+    window.masarCurrentUser = user;
     if (menu) menu.hidden = false;
     if (login) login.hidden = true;
     $("masarNavName").textContent = "حسابي";
@@ -25,14 +27,30 @@
     const avatar = $("masarNavAvatar");
     if (m.avatar_url) avatar.innerHTML = '<img alt="" src="' + m.avatar_url + '">';
     else avatar.textContent = "MT";
+    $("masarModalName").textContent = m.display_name || m.full_name || "عضو MASAR TECH";
+    $("masarModalUsername").textContent = m.username ? "@" + m.username : "";
+    $("masarModalBio").textContent = m.description || "لم يضف المستخدم وصفًا شخصيًا بعد.";
+    $("masarModalEmail").textContent = user.email || "—";
+    $("masarModalUserValue").textContent = m.username ? "@" + m.username : "غير محدد";
+    $("masarModalJoined").textContent = user.created_at ? new Date(user.created_at).toLocaleDateString("ar-EG") : "—";
+    const photo = $("masarModalAvatar");
+    if (m.avatar_url) photo.innerHTML = '<img alt="" src="' + m.avatar_url + '">';
+    else photo.textContent = "MT";
   }
   client.auth.getSession().then(({data}) => render(data.session?.user || null));
   client.auth.onAuthStateChange((_event, session) => render(session?.user || null));
-  trigger?.addEventListener("click", () => { dropdown.hidden = !dropdown.hidden; });
+  trigger?.addEventListener("click", () => {
+    if (!window.masarCurrentUser) return;
+    overlay.hidden = false; document.body.classList.add("masar-modal-open");
+  });
+  const closeProfile = () => { overlay.hidden = true; document.body.classList.remove("masar-modal-open"); };
+  $("masarProfileClose")?.addEventListener("click", closeProfile);
+  overlay?.addEventListener("click", e => { if (e.target === overlay) closeProfile(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && overlay && !overlay.hidden) closeProfile(); });
   document.addEventListener("click", e => {
     if (menu && !menu.contains(e.target) && dropdown) dropdown.hidden = true;
   });
-  $("masarHomeSignOut")?.addEventListener("click", async () => {
+  $("masarModalSignOut")?.addEventListener("click", async () => {
     const {error} = await client.auth.signOut();
     if (!error) location.reload();
   });
