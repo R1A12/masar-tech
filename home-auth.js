@@ -86,7 +86,11 @@
       if (error) throw error;
       if (!data?.success) throw new Error("لم يتم توثيق الحساب.");
       message.textContent = "تم توثيق الحساب بنجاح ✓";
-      if (data.user_id === window.masarCurrentUser?.id) refreshVerification(window.masarCurrentUser);
+      if (data.user_id === window.masarCurrentUser?.id) {
+        const badge = $("masarVerifiedBadge");
+        if (badge) badge.hidden = false;
+      }
+      await refreshVerification(window.masarCurrentUser);
     } catch (error) {
       message.textContent = error.message || "تعذر توثيق الحساب.";
     } finally {
